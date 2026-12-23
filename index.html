@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Fault EMU สายสีเขียว</title>
+<meta name="claude:search" content="Dashboard ประวัติเหตุขัดข้องขบวนรถไฟฟ้า (EMU) สายสีเขียวรายเดือน กรองตามเดือน ระบบ สาย และขบวน ดูการเสียซ้ำ วิธีแก้ที่ได้ผล เทียบเดือน เมือง 3 มิติ โหมดนำเสนอ และรายงานประจำเดือน โทนสีเขียว มีโหมดมืด">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -506,40 +507,50 @@ table.list tbody tr:hover{background:var(--surface-2)}
 .pend .thanks{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;background:linear-gradient(140deg,var(--brand-soft),var(--surface))}
 .pend .thanks b{font-family:var(--f-display);font-size:32px}
 /* ===== 3D ===== */
-.v3wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e8f0ea}
-.v3{height:clamp(420px,58vw,640px);cursor:grab}
+.v3wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#dcebee;--gl:color-mix(in srgb,var(--surface) 90%,transparent)}
+.v3wrap.night{background:#0d1a1c}
+.v3{height:clamp(460px,60vw,720px);cursor:grab}
 .v3:active{cursor:grabbing}
 .v3 canvas{display:block;width:100%;height:100%}
-.v3-off{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:var(--ink-3);font-size:13.5px}
-.v3story{position:absolute;left:14px;top:14px;width:min(320px,calc(100% - 28px));background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(20,40,25,.12)}
-.v3story .n{font-family:var(--f-mono);font-size:11.5px;color:var(--brand-ink);letter-spacing:.04em}
-.v3story h3{font-size:17px;margin:2px 0 6px}
-.v3story p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.6}
-.v3story .nav2{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.v3tools{position:absolute;right:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:50%}
-.v3tools .btn{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(8px);font-size:12px;padding:5px 10px}
-.v3ch{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:4px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:5px;max-width:calc(100% - 28px);overflow-x:auto}
-.v3ch button{border:0;background:transparent;border-radius:10px;padding:5px 11px;display:flex;gap:7px;align-items:center;cursor:pointer;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
-.v3ch button b{font-family:var(--f-mono);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:11px;color:var(--ink-2)}
-.v3ch button[aria-current="step"]{background:var(--brand);color:#fff}
-.v3ch button[aria-current="step"] b{background:rgba(255,255,255,.25);color:#fff}
-.v3legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink-3);margin-top:10px}
-.v3legend .bar{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#8cc63f,#f0b429,#e0483e)}
+.v3-off{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:#4a5c4f;font-size:14px}
+.v3story,.v3card,.v3dock{position:absolute;background:var(--gl);backdrop-filter:blur(10px);border-radius:14px;box-shadow:0 8px 26px rgba(12,34,22,.16)}
+.v3story{left:14px;top:14px;width:min(310px,calc(100% - 28px));padding:13px 16px}
+.v3story .n{font-size:12.5px;color:var(--ink-2)}
+.v3story h3{font-size:19px;margin:1px 0 4px}
+.v3story p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.v3tools{position:absolute;right:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 360px)}
+.v3tools .btn{background:var(--gl);backdrop-filter:blur(8px);font-size:13px;padding:6px 11px;border-color:transparent;box-shadow:0 2px 8px rgba(12,34,22,.12)}
+.v3tools .btn[aria-pressed="true"]{background:var(--brand);color:#fff}
+:root[data-theme="dark"] .v3tools .btn[aria-pressed="true"]{color:#0b1a10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .v3tools .btn[aria-pressed="true"]{color:#0b1a10}}
+.v3tools .z{width:34px;padding:6px 0;font-size:16px;line-height:1.2}
+.v3card{right:14px;bottom:112px;width:min(290px,calc(100% - 28px));padding:14px 16px}
+.v3card h3{font-size:18px;padding-right:28px}.v3card p{margin:2px 0 10px;font-size:13px;color:var(--ink-2)}.v3card p.o{margin:10px 0}
+.v3card .x{position:absolute;right:8px;top:8px;width:32px;height:32px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink-2)}
+.v3dock{left:50%;transform:translateX(-50%);bottom:14px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:min(620px,calc(100% - 28px))}
+.v3time{display:flex;align-items:center;gap:12px;font-size:13px}.v3time input{flex:1;min-width:0;accent-color:var(--brand);height:24px}
+.v3time .btn{min-width:104px}.v3time output{min-width:62px;text-align:right;font-weight:600}
+.v3ch{display:flex;gap:4px;justify-content:space-between;overflow-x:auto}
+.v3ch button{border:0;background:transparent;border-radius:9px;padding:6px 11px;cursor:pointer;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.v3ch button:hover{background:var(--brand-soft)}
+.v3ch button[aria-current="step"]{background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
+.v3legend{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink-2);margin-top:12px}
+.v3legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.v3legend i.bar{width:110px;height:8px;border-radius:4px;margin:0 4px;background:linear-gradient(90deg,#5fb846,#f2b01e 35%,#e23d32)}
 .btn[aria-pressed="true"]{border-color:var(--brand);color:var(--brand-ink);background:var(--brand-soft)}
-.v3wrap.is-full{position:fixed;inset:0;z-index:200;border-radius:0;border:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.v3wrap.is-full{position:fixed;inset:0;z-index:320;border-radius:0;border:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 .v3wrap.is-full .v3{height:auto;flex:1;min-height:0}
 .v3wrap:fullscreen{width:100%;height:100%}
 body.v3lock{overflow:hidden}
 @media (max-width:760px){
-  .v3wrap.is-full .v3story{position:absolute;left:10px;right:10px;top:auto;bottom:58px;width:auto;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);padding:10px 12px}
-  .v3wrap.is-full .v3story p{font-size:12px;max-height:84px;overflow:auto}
-  .v3wrap.is-full .v3ch{position:absolute;left:10px;right:10px;bottom:8px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent)}
-}
-@media (max-width:760px){
-  .v3{height:440px}
-  .v3story{position:static;width:auto;border-radius:0;border:0;border-top:1px solid var(--line);box-shadow:none;backdrop-filter:none;background:var(--surface)}
-  .v3tools{max-width:none;left:14px;justify-content:flex-start}
-  .v3ch{bottom:auto;top:auto;position:static;transform:none;max-width:none;border-radius:0;border:0;border-top:1px solid var(--line)}
+  .v3{height:430px}
+  .v3wrap:not(.is-full){background:var(--surface)}
+  .v3story,.v3card,.v3dock{position:static;transform:none;width:auto;border-radius:0;box-shadow:none;backdrop-filter:none;background:var(--surface);border-top:1px solid var(--line)}
+  .v3card{position:relative}
+  .v3tools{max-width:none;left:10px;right:10px;top:10px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+  .v3tools .btn{flex:none}
+  .v3ch button{padding:9px 11px}.v3time .btn{min-height:40px}
+  .v3wrap.is-full .v3story p{font-size:12.5px}
 }
 #tip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:var(--surface);padding:7px 10px;border-radius:8px;font-size:12.5px;line-height:1.45;max-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transition:opacity .08s}
 #tip b{font-family:var(--f-mono)}
@@ -548,6 +559,77 @@ body.v3lock{overflow:hidden}
 .tr-anim{animation:run 11s linear infinite}
 @keyframes run{from{transform:translateX(-420px)}to{transform:translateX(900px)}}
 @media (prefers-reduced-motion:reduce){.tr-anim,.stn.top circle.dot{animation:none}}
+/* ===== v4 deep analysis ===== */
+.rep-btn{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px;box-shadow:var(--shadow);cursor:pointer;font-size:13px;font-weight:600;flex:none}
+.rep-btn:hover{border-color:var(--brand);color:var(--brand-ink)}
+@media (max-width:640px){.rep-btn .t{display:none}}
+.segs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.vs{font-size:13px;color:var(--ink-3)}
+.lead{font-family:var(--f-display);font-size:19px;font-weight:600;line-height:1.5;margin:0 0 18px;max-width:62ch;text-wrap:pretty}
+.lead small{display:block;font-family:var(--f-body);font-weight:400;font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.deep2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px}
+@media (max-width:980px){.deep2{grid-template-columns:minmax(0,1fr);gap:22px}}
+.tlr{display:grid;grid-template-columns:62px minmax(0,150px) minmax(0,1fr) 58px;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:7px 4px;border-top:1px solid var(--line);cursor:pointer;font-size:13px}
+.tlr:first-child{border-top:0}.tlr:hover{background:var(--surface-2)}
+.tlr .e{font-family:var(--f-mono);font-weight:600}.tlr .s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.tlr .n{text-align:right;font-family:var(--f-mono);font-weight:600}
+.tl{position:relative;height:18px;display:block}
+.tl::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line-2)}
+.tl i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid var(--c);background:var(--surface)}
+.tl i.r{background:var(--c)}
+.tlax{position:relative;height:18px;font-size:11px;color:var(--ink-3)}.tlax span{position:absolute}
+.tlaxw{padding:4px 72px 0 236px}
+.tlbig .tlb{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-size:12.5px;padding:3px 0}
+.tlbig+.tlax{margin-left:162px}
+@media (max-width:640px){.tlr{grid-template-columns:58px minmax(0,1fr) 44px}.tlr .tl{grid-column:1/-1;grid-row:2;margin:0 6px}.tlax span:nth-child(even){display:none}.tlaxw{padding:0 10px!important}.tlbig .tlb{grid-template-columns:minmax(0,1fr);gap:0}.tlbig+.tlax{margin-left:0}}
+.bars{display:grid;gap:10px}.bars div{font-size:13px}
+.bars .bt{display:flex;justify-content:space-between;gap:10px}.bars b{font-family:var(--f-mono)}
+.bars .bg{display:block;height:8px;border-radius:4px;background:var(--q0);margin-top:3px;overflow:hidden}.bars .bg i{display:block;height:100%;border-radius:4px}
+.bars .q{color:var(--ink-3);font-weight:400;font-family:var(--f-body);font-size:12px}
+.fixr{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 150px;gap:16px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.fixr:first-child{border-top:0}
+.fixr .m b{display:block;font-weight:600}.fixr .m small{color:var(--ink-3);font-size:12px}
+.fixr .b{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--q0);gap:2px}
+.fixr .b .y{background:var(--good)}.fixr .b .x{background:var(--mute-bg);flex:1}
+.fixr .p{font-family:var(--f-mono);font-weight:600;font-size:17px;text-align:right}.fixr .p small{display:block;font-family:var(--f-body);font-size:12px;font-weight:400;color:var(--ink-3)}
+.fixr.few{opacity:.62}
+@media (max-width:640px){.fixr{grid-template-columns:minmax(0,1fr) 104px;gap:6px 12px}.fixr .b{grid-column:1/-1;grid-row:2;height:14px}}
+.cmpr{padding:8px 0;border-top:1px solid var(--line);font-size:13px}.cmpr:first-child{border-top:0}
+.cmpr .bt{display:flex;justify-content:space-between;gap:10px}
+.cmpr .ln{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center;font-family:var(--f-mono);font-size:12px;height:14px}
+.cmpr .ln i{display:block;height:9px;border-radius:3px;min-width:2px}
+.dif{font-family:var(--f-mono);font-weight:600}.dif.up{color:var(--crit)}.dif.dn{color:var(--good)}.dif.eq{color:var(--ink-3)}
+.movers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.movers h4{margin:0 0 4px;font-size:13px}
+.mv{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:7px 2px;cursor:pointer;font-size:13px;text-align:left}
+.mv:hover{background:var(--surface-2)}.mv b{font-family:var(--f-mono)}.mv span{color:var(--ink-3);font-family:var(--f-mono);font-size:12px}
+.quadwrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:26px}
+@media (max-width:980px){.quadwrap{grid-template-columns:minmax(0,1fr)}}
+#quad svg{display:block;width:100%;height:auto}#quad text{font-size:12px;fill:var(--ink-3)}#quad .lb{fill:var(--ink);font-weight:600;font-family:var(--f-mono)}
+#quad circle{cursor:pointer;stroke:var(--surface);stroke-width:1.5}#quad circle.sel{stroke:var(--ink);stroke-width:2.5}
+.heat-scroll{overflow-x:auto}.heat{display:grid;grid-template-columns:52px repeat(24,minmax(24px,1fr));gap:3px;min-width:720px;font-size:11.5px;font-family:var(--f-mono)}
+.heat .hh{text-align:center;color:var(--ink-3)}.heat .dh{display:flex;align-items:center;font-family:var(--f-body);font-size:12.5px;color:var(--ink-2)}
+.heat button{border:0;border-radius:5px;height:30px;padding:0;cursor:pointer;font-size:11.5px}.heat button:hover,.heat button.sel{outline:2px solid var(--ink);outline-offset:-1px}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);background:var(--ink);color:var(--ground);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:500}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#rep{position:fixed;inset:0;z-index:310;background:var(--ground);display:grid;grid-template-rows:auto minmax(0,1fr);padding-top:env(safe-area-inset-top,0px)}
+.rep-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.rep-bar b{font-family:var(--f-display);font-size:17px}.rep-bar .sp{flex:1}
+.rep-stage{overflow:auto;padding:26px 16px 60px}
+.paper{background:#fff;color:#1b241e;width:min(820px,100%);margin:0 auto;padding:clamp(20px,5vw,52px);box-shadow:0 8px 40px rgba(10,30,18,.14);font-size:14.5px;line-height:1.65}
+.paper h1{font-size:28px}.paper .per{color:#55645a;margin:2px 0 20px}.paper h2{font-size:17px;margin:26px 0 8px;font-family:var(--f-display)}
+.paper p{margin:0 0 8px}
+.paper .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:2px solid #1b241e;padding:14px 0;gap:14px}
+.paper .nums b{display:block;font-family:var(--f-mono);font-size:27px;line-height:1.15}.paper .nums span{font-size:12.5px;color:#55645a}
+.paper table{border-collapse:collapse;width:100%;font-size:13px}.paper th,.paper td{border-bottom:1px solid #d5ddd7;padding:5px 8px 5px 0;text-align:left;vertical-align:top}
+.paper th{font-weight:600;color:#55645a}.paper .r{text-align:right;font-family:var(--f-mono)}
+.paper .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}.paper .by{margin-top:28px;font-size:12.5px;color:#55645a}
+@media (max-width:640px){.paper .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.paper .two{grid-template-columns:minmax(0,1fr)}}
+@media print{@page{size:A4;margin:14mm}
+ html,body{background:#fff!important}
+ body.rep-open>*:not(#rep){display:none!important}
+ body.rep-open #rep{position:static;display:block;background:#fff}.rep-bar{display:none!important}.rep-stage{overflow:visible;padding:0}
+ .paper{width:100%;box-shadow:none;padding:0;font-size:11pt}.paper h2{break-after:avoid}.paper tr{break-inside:avoid}}
+
+:root{--qhi:#fff}:root[data-theme=dark]{--qhi:#0b1a10}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--qhi:#0b1a10}}
 </style>
 </head>
 <body>
@@ -566,10 +648,16 @@ body.v3lock{overflow:hidden}
       <a href="#sec-ana"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg></span><span class="nt">วิเคราะห์เหตุขัดข้อง</span><em class="nb" id="nb-sec-ana"></em></a>
       <a href="#sec-route"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="nt">จุดเกิดเหตุบนเส้นทาง</span><em class="nb" id="nb-sec-route"></em></a>
       <a href="#sec-3d"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><span class="nt">เมือง 3 มิติ</span><em class="nb" id="nb-sec-3d"></em></a>
+      <div class="ngrp">เจาะลึก</div>
+      <a href="#sec-repeat"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 20v-5.5h-5.5"/></svg></span><span class="nt">เสียซ้ำอาการเดิม</span><em class="nb" id="nb-sec-repeat"></em></a>
+      <a href="#sec-fix"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="nt">แก้แบบไหนแล้วหาย</span><em class="nb" id="nb-sec-fix"></em></a>
+      <a href="#sec-cmp"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/></svg></span><span class="nt">เทียบสองเดือน</span><em class="nb" id="nb-sec-cmp"></em></a>
       <div class="ngrp">รายขบวนและเวลา</div>
       <a href="#sec-emu"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 20l-2 2M15 20l2 2M8.5 14h.01M15.5 14h.01"/></svg></span><span class="nt">รายขบวน EMU</span><em class="nb" id="nb-sec-emu"></em></a>
+      <a href="#sec-quad"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><circle cx="9" cy="14" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="18" cy="6" r="1.6"/></svg></span><span class="nt">เสียบ่อยกับเสียหนัก</span><em class="nb" id="nb-sec-quad"></em></a>
       <a href="#sec-cross"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span><span class="nt">ขบวน x ระบบ</span><em class="nb" id="nb-sec-cross"></em></a>
       <a href="#sec-time"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span class="nt">ปฏิทินรายวัน</span><em class="nb" id="nb-sec-time"></em></a>
+      <a href="#sec-heat"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="nt">ชั่วโมงที่เสียบ่อย</span><em class="nb" id="nb-sec-heat"></em></a>
       <a href="#sec-sym"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="nt">อาการและผลการแก้ไข</span><em class="nb" id="nb-sec-sym"></em></a>
       <div class="ngrp">ข้อมูล</div>
       <a href="#sec-table"><span class="ni"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="nt">รายการทั้งหมด</span><em class="nb" id="nb-sec-table"></em></a>
@@ -585,6 +673,7 @@ body.v3lock{overflow:hidden}
   <div class="main">
     <div class="topbar">
       <label class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="fq" type="search" placeholder="ค้นหาอาการ วิธีแก้ สถานที่ หรือเลข EMU" autocomplete="off"></label>
+      <button type="button" class="rep-btn" id="repBtn" aria-label="รายงานประจำเดือน"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span class="t">รายงาน</span></button>
       <button type="button" class="pres-btn" id="presBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5v5l4-2.5z"/></svg><span class="t">นำเสนอ</span></button>
       <div class="theme" id="theme">
         <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false"><span class="sw"></span><span class="t">สีธีม</span></button>
@@ -623,6 +712,7 @@ body.v3lock{overflow:hidden}
           </select>
           <select class="fsel" id="fout" aria-label="ผลการแก้ไข"></select>
           <button class="btn" id="freset" type="button">ล้างตัวกรอง</button>
+          <button class="btn" id="fshare" type="button" hidden>คัดลอกลิงก์มุมมองนี้</button>
         </div>
       </div>
       <div class="active-tags" id="tags"></div>
@@ -661,15 +751,41 @@ body.v3lock{overflow:hidden}
         </section>
 
         <section class="card" id="sec-3d">
-          <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>เมืองจำลองสายสีเขียว 3 มิติ</h2><p>ลากเพื่อหมุน ซูมด้วยลูกกลิ้งหรือถ่างนิ้ว กดลำแสงหรือขบวนรถเพื่อกรองทั้งหน้า</p></div>
-          <div class="v3wrap">
-            <div class="v3" id="v3" role="img" aria-label="เมืองจำลอง 3 มิติ ทางยกระดับสายสุขุมวิทและสายสีลม ลำแสงสูงตามจำนวนเหตุของแต่ละสถานี และลานจอด EMU"></div>
-            <div class="v3tools"><button type="button" class="btn" id="v3full" aria-pressed="false">เต็มจอ</button><button type="button" class="btn" id="v3tour">เล่นทัวร์อัตโนมัติ</button><button type="button" class="btn" id="v3lab">ป้ายชื่อ</button><button type="button" class="btn" id="v3run">รถวิ่ง</button><button type="button" class="btn" id="v3sh">แสงเงา</button></div>
-            <div class="v3story" aria-live="polite"><div class="n" id="v3n">1 / 5</div><h3 id="v3h">ภาพรวมทั้งสาย</h3><p id="v3p">กำลังโหลดฉาก 3 มิติ</p>
-              <div class="nav2"><button type="button" class="btn" id="v3prev">ก่อนหน้า</button><button type="button" class="btn" id="v3next">ถัดไป</button></div></div>
-            <div class="v3ch" id="v3ch" role="group" aria-label="ตอนของทัวร์"></div>
+          <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>เมืองจำลองสายสีเขียว 3 มิติ</h2><p>ลากเพื่อหมุน กดแท่งหรือขบวนเพื่อดูรายละเอียด</p></div>
+          <div class="v3wrap" id="v3wrap">
+            <div class="v3" id="v3" role="img" aria-label="เมืองจำลอง 3 มิติของสายสุขุมวิทและสายสีลม แท่งสูงตามจำนวนเหตุของแต่ละสถานี พร้อมลานจอด EMU จำลอง"></div>
+            <div class="v3tools"><button type="button" class="btn" id="v3cat">แยกสีตามระบบ</button><button type="button" class="btn" id="v3ride" aria-pressed="false">นั่งไปกับรถ</button><button type="button" class="btn" id="v3night">กลางคืน</button><button type="button" class="btn" id="v3run">รถวิ่ง</button><button type="button" class="btn" id="v3lab">ป้ายชื่อ</button><button type="button" class="btn" id="v3tour">ทัวร์อัตโนมัติ</button><button type="button" class="btn" id="v3full" aria-pressed="false">เต็มจอ</button><button type="button" class="btn z" id="v3in" aria-label="ซูมเข้า">+</button><button type="button" class="btn z" id="v3out" aria-label="ซูมออก">−</button></div>
+            <div class="v3story" aria-live="polite"><div class="n" id="v3n"></div><h3 id="v3h">เมืองจำลองสายสีเขียว</h3><p id="v3p">กำลังโหลดฉาก 3 มิติ</p></div>
+            <div class="v3card" id="v3card" hidden></div>
+            <div class="v3dock"><div class="v3time"><button type="button" class="btn" id="v3play" aria-pressed="false">เล่นรายเดือน</button><input type="range" id="v3m" min="0" max="11" value="0" step="1" aria-label="เลือกเดือนในฉาก 3 มิติ"><output id="v3ml">ทั้งช่วง</output></div>
+              <div class="v3ch" id="v3ch" role="group" aria-label="มุมกล้อง"></div></div>
           </div>
-          <div class="v3legend"><span>จำนวนเหตุ</span><span>น้อย</span><span class="bar"></span><span>มาก</span><span>วงแดงกระพริบคือ 3 สถานีที่เกิดเหตุมากที่สุด</span></div>
+          <div class="v3legend" id="v3leg"></div>
+        </section>
+
+        <section class="card" id="sec-repeat">
+          <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 20v-5.5h-5.5"/></svg></span>เสียซ้ำอาการเดิม</h2><div class="segs"><div class="seg" id="repAtb" role="group" aria-label="นับ ATB ด้วยไหม"><button type="button" data-v="0" aria-pressed="true">ไม่รวม ATB</button><button type="button" data-v="1" aria-pressed="false">รวม ATB</button></div><div class="seg" id="repN" role="group" aria-label="ช่วงเวลา"><button type="button" data-v="7" aria-pressed="false">7 วัน</button><button type="button" data-v="14" aria-pressed="false">14 วัน</button><button type="button" data-v="30" aria-pressed="true">30 วัน</button></div></div></div>
+          <div class="lead" id="repLead"></div>
+          <div class="deep2">
+            <div><h3>ขบวนและระบบที่กลับมาเสียบ่อยที่สุด</h3><p class="sub">จุดหนึ่งจุดคือหนึ่งครั้ง จุดเข้มคือกลับมาเสียภายในช่วงที่เลือก กดแถวเพื่อดูรายการ</p><div class="tlrows" id="repRows"></div></div>
+            <div><h3>ระบบไหนแก้แล้วกลับมาอีก</h3><p class="sub">ร้อยละของเหตุที่ขบวนเดิมเพิ่งเสียระบบเดียวกันมาก่อน</p><div id="repCats"></div></div>
+          </div>
+        </section>
+
+        <section class="card" id="sec-fix">
+          <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>แก้แบบไหนแล้วหาย</h2><select class="fsel" id="fixCat" aria-label="ระบบที่ต้องการดูวิธีแก้"></select></div>
+          <div class="lead" id="fixLead"></div>
+          <div class="fixrows" id="fixRows"></div>
+          <p class="sub" id="fixNote" style="margin:12px 0 0"></p>
+        </section>
+
+        <section class="card" id="sec-cmp">
+          <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/></svg></span>เทียบสองเดือน</h2><div class="segs"><select class="fsel" id="cmpA" aria-label="เดือนแรก"></select><span class="vs">เทียบกับ</span><select class="fsel" id="cmpB" aria-label="เดือนที่สอง"></select></div></div>
+          <div class="lead" id="cmpLead"></div>
+          <div class="deep2">
+            <div><h3>แยกตามระบบ</h3><p class="sub" id="cmpKey"></p><div id="cmpCats"></div></div>
+            <div><h3>ขบวนที่เปลี่ยนไปมากที่สุด</h3><p class="sub">กดเลขขบวนเพื่อดูประวัติ</p><div class="movers" id="cmpEmu"></div></div>
+          </div>
         </section>
 
         <section class="card" id="sec-emu">
@@ -677,6 +793,11 @@ body.v3lock{overflow:hidden}
           <div class="emugrid" id="emugrid"></div>
           <div class="ramp" id="emuramp"></div>
           <div class="drill" id="drill" hidden></div>
+        </section>
+
+        <section class="card" id="sec-quad">
+          <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><circle cx="9" cy="14" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="18" cy="6" r="1.6"/></svg></span>เสียบ่อยกับเสียหนัก</h2><p>ขวาคือเสียบ่อย บนคือต้องออกจากบริการหรือ Detrain บ่อย</p></div>
+          <div class="quadwrap"><div id="quad"></div><div><h3>กลุ่มที่ควรดูแลก่อน</h3><p class="sub">ทั้งเสียบ่อยและเสียหนักเกินค่ากลางของทุกขบวน</p><div class="qlist" id="qlist"></div></div></div>
         </section>
 
         <section class="card" id="sec-cross">
@@ -690,6 +811,12 @@ body.v3lock{overflow:hidden}
           <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>ปฏิทินรายวัน</h2><p>สีเข้มคือวันที่มี Fault มาก กดวันเพื่อดูรายการของวันนั้น</p></div>
           <div class="cal" id="cal"></div>
           <div class="ramp" id="calramp"></div>
+        </section>
+
+        <section class="card" id="sec-heat">
+          <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>ชั่วโมงที่เสียบ่อยในแต่ละวัน</h2><p id="heatSub"></p></div>
+          <div class="heat-scroll"><div class="heat" id="heat"></div></div>
+          <div class="ramp" id="heatramp"></div>
         </section>
 
         <section class="grid2b" id="sec-sym">
@@ -710,7 +837,7 @@ body.v3lock{overflow:hidden}
         </section>
 
         <section class="card" id="sec-table">
-          <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>รายการทั้งหมด</h2><p id="tcount"></p></div>
+          <div class="card-h"><h2><span class="hi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>รายการทั้งหมด</h2><p id="tcount"></p><button type="button" class="btn" id="csvBtn">คัดลอกตาราง</button></div>
           <div class="tbl-wrap">
             <table class="list">
               <thead><tr>
@@ -765,6 +892,12 @@ body.v3lock{overflow:hidden}
   <div class="pres-bot"><button type="button" class="btn" id="presPrev">ก่อนหน้า</button><div class="pres-dots" id="presDots"></div>
     <span class="hint">ใช้ลูกศรซ้ายขวาบนคีย์บอร์ดเปลี่ยนหน้า กด Esc เพื่อออก</span><button type="button" class="btn" id="presNext">ถัดไป</button></div>
 </div>
+<div id="rep" hidden role="dialog" aria-modal="true" aria-label="รายงานประจำเดือน">
+  <div class="rep-bar"><b>รายงานประจำเดือน</b><select class="fsel" id="repM" aria-label="เดือนของรายงาน"></select><span class="sp"></span>
+    <button type="button" class="btn" id="repCopy">คัดลอกข้อความส่งไลน์</button><button type="button" class="btn" id="repPrint" hidden>พิมพ์หรือบันทึก PDF</button><button type="button" class="btn" id="repClose">ปิด</button></div>
+  <div class="rep-stage"><article class="paper" id="paper"></article></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="tip" role="tooltip"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -782,7 +915,7 @@ const OUTS = ['CLEAR','NOTCLEAR','WITHDRAW','DETRAIN','UNKNOWN'];
 const OUTC = {CLEAR:'var(--good)',NOTCLEAR:'var(--warn)',WITHDRAW:'var(--info)',DETRAIN:'var(--crit)',UNKNOWN:'var(--ink-3)'};
 const LINEN = {SUK:'สายสุขุมวิท',SIL:'สายสีลม',CEN:'สถานีสยาม'};
 const K = ['m','d','t','emu','fault','cat','loc','st','zone','dir','fix','res','out','store','delay','rem','dup','y'];
-const ALL = RAW.rows.map((a,i)=>{const o={i}; K.forEach((k,j)=>o[k]=a[j]); o.key=o.y*10000+o.m*100+o.d; o.date=o.d?`${String(o.d).padStart(2,'0')}/${String(o.m).padStart(2,'0')}/${o.y+543}`:''; o.hr=o.t?+o.t.slice(0,2):null; o.line=o.st?(o.st==='CEN'?'CEN':('NE'.includes(o.st[0])?'SUK':'SIL')):''; o.sk=o.key*10000+(o.t?+o.t.replace(':',''):0); return o;});
+const ALL = RAW.rows.map((a,i)=>{const o={i}; K.forEach((k,j)=>o[k]=a[j]); o.key=o.y*10000+o.m*100+o.d; o.date=o.d?`${String(o.d).padStart(2,'0')}/${String(o.m).padStart(2,'0')}/${o.y+543}`:''; o.hr=o.t?+o.t.slice(0,2):null; o.line=o.st?(o.st==='CEN'?'CEN':('NE'.includes(o.st[0])?'SUK':'SIL')):''; o.dn=Date.UTC(o.y,o.m-1,o.d)/864e5; o.slot=o.hr==null?null:new Date(o.y,o.m-1,o.d).getDay()*100+o.hr; o.sk=o.key*10000+(o.t?+o.t.replace(':',''):0); return o;});
 const DATA = ALL.filter(r=>!r.dup);
 const MONTHS = [...new Set(DATA.map(r=>r.m))].sort((a,b)=>a-b);
 const YEAR = DATA[0] ? DATA[0].y : 2026;
@@ -798,7 +931,7 @@ const RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: redu
 const ICONS = {"grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "layers": "<path d=\"M12 3l9 5-9 5-9-5 9-5z\"/><path d=\"M3 13l9 5 9-5\"/>", "chart": "<path d=\"M4 20V11M10 20V5M16 20v-6M21 20H3\"/>", "pin": "<path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>", "train": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M5 11h14M9 20l-2 2M15 20l2 2M8.5 14h.01M15.5 14h.01\"/>", "table": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M9 4v16\"/>", "cal": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>", "wrench": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 16v-4M12 8h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>", "arrow": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/>", "alert": "<path d=\"M12 3L2 21h20L12 3z\"/><path d=\"M12 10v5M12 18h.01\"/>", "exit": "<path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 21a7 7 0 0 1 14 0M17 5a3 3 0 0 1 0 6M22 21a6 6 0 0 0-4-5.6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01\"/>", "power": "<path d=\"M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0\"/>", "door": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1\"/><path d=\"M12 3v18M10 12h.01M14 12h.01\"/>", "disc": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 3v3M12 18v3M3 12h3M18 12h3\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "signal": "<path d=\"M12 21v-9\"/><circle cx=\"12\" cy=\"10\" r=\"2\"/><path d=\"M8.5 6.5a5 5 0 0 0 0 7M15.5 6.5a5 5 0 0 1 0 7M5.6 3.6a9 9 0 0 0 0 12.8M18.4 3.6a9 9 0 0 1 0 12.8\"/>", "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7l1-8z\"/>", "snow": "<path d=\"M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2\"/>", "speaker": "<path d=\"M11 5L6 9H3v6h3l5 4V5z\"/><path d=\"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13\"/>", "dots": "<circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "trend": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "bulb": "<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "eye": "<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>"};
 const ICON = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||""}</svg>`;
 /* ---------- state ---------- */
-const S = {months:new Set(), cat:'', line:'', out:'', q:'', emu:null, st:'', zone:'', day:null, sort:{k:'date',dir:-1}, limit:50};
+const S = {months:new Set(), cat:'', line:'', out:'', q:'', emu:null, st:'', zone:'', day:null, slot:null, sort:{k:'date',dir:-1}, limit:50};
 try{ const sv = JSON.parse(localStorage.getItem('green-fault-f')||'null'); if(sv && Array.isArray(sv.months)) sv.months.forEach(m=>MONTHS.includes(m)&&S.months.add(m)); }catch(e){}
 function save(){ try{ localStorage.setItem('green-fault-f', JSON.stringify({months:[...S.months]})); }catch(e){} }
 
@@ -812,6 +945,7 @@ function pass(r, skip){
   if(!skip.st && S.st && r.st!==S.st) return false;
   if(!skip.zone && S.zone && r.zone!==S.zone) return false;
   if(!skip.day && S.day && r.key!==S.day) return false;
+  if(!skip.slot && S.slot!=null && r.slot!==S.slot) return false;
   if(S.q){
     const q = S.q.toLowerCase();
     const hay = (r.fault+' '+r.fix+' '+r.loc+' '+r.res+' '+r.rem+' emu'+r.emu+' '+r.emu).toLowerCase();
@@ -838,7 +972,7 @@ function bindTips(root){
 /* ---------- sequential ramp ---------- */
 const RAMP = ['var(--q0)','var(--q1)','var(--q2)','var(--q3)','var(--q4)','var(--q5)','var(--q6)'];
 function rampIdx(v, max){ if(!v) return 0; if(max<=1) return 3; return Math.min(6, 1 + Math.floor((v-1)/(max)*6)); }
-function rampInk(i){ return i>=4 ? '#fff' : 'var(--ink)'; }
+function rampInk(i){ return i>=5 ? 'var(--qhi)' : i===4 ? '#fff' : 'var(--ink)'; }
 function rampLegend(max, el, word){
   const bands = [];
   for(let i=1;i<=6;i++){ let lo=null,hi=null; for(let v=1; v<=max; v++){ if(rampIdx(v,max)===i){ if(lo===null) lo=v; hi=v; } } if(lo!==null) bands.push([i,lo,hi]); }
@@ -883,7 +1017,7 @@ $('fcat').onchange = e=>{S.cat=e.target.value; render();};
 $('fline').onchange = e=>{S.line=e.target.value; S.st=''; render();};
 $('fout').onchange = e=>{S.out=e.target.value; render();};
 let qT; $('fq').addEventListener('input', e=>{clearTimeout(qT); qT=setTimeout(()=>{S.q=e.target.value.trim(); render();},180);});
-$('freset').onclick = ()=>{ Object.assign(S,{cat:'',line:'',out:'',q:'',emu:null,st:'',zone:'',day:null}); S.months.clear(); $('fq').value=''; save(); render(); };
+$('freset').onclick = ()=>{ Object.assign(S,{cat:'',line:'',out:'',q:'',emu:null,st:'',zone:'',day:null,slot:null}); S.months.clear(); $('fq').value=''; save(); render(); };
 $('ftoggle').onclick = ()=>$('fbar').classList.toggle('collapsed');
 if(window.innerWidth<=700) $('fbar').classList.add('collapsed');
 
@@ -893,6 +1027,7 @@ function renderTags(){
   if(S.st) t.push(['st',`สถานี ${S.st}`]);
   if(S.zone) t.push(['zone',S.zone]);
   if(S.day){ const d=S.day%100, m=Math.floor(S.day/100)%100; t.push(['day',`วันที่ ${d} ${MS[m]} ${String(YEAR+543).slice(2)}`]); }
+  if(S.slot!=null) t.push(['slot',`วัน${DOW[Math.floor(S.slot/100)]} ${String(S.slot%100).padStart(2,'0')}:00 น.`]);
   if(S.cat) t.push(['cat',CATN[S.cat]]);
   if(S.line) t.push(['line',LINEN[S.line]]);
   if(S.out) t.push(['out',OUTN[S.out]]);
@@ -901,7 +1036,7 @@ function renderTags(){
 }
 $('tags').addEventListener('click', e=>{
   const b=e.target.closest('button'); if(!b) return; const k=b.dataset.k;
-  if(k==='emu') S.emu=null; else if(k==='day') S.day=null; else if(k==='q'){S.q='';$('fq').value='';} else S[k]='';
+  if(k==='emu') S.emu=null; else if(k==='day') S.day=null; else if(k==='slot') S.slot=null; else if(k==='q'){S.q='';$('fq').value='';} else S[k]='';
   render();
 });
 
@@ -976,7 +1111,9 @@ function renderDrill(){
       <h4 style="margin-top:12px">สถานที่ที่เกิดบ่อย</h4><div style="font-size:13px">${sts.map(([s,v])=>`<span class="mono">${s}</span> ${v} ครั้ง`).join(', ')||'-'}</div></div>
     <div><h4>รายเดือน</h4><svg class="chart" viewBox="0 0 260 120">${byM.map(([m,v],i)=>{const bw=260/byM.length, h=v/mx*80; return `<rect x="${i*bw+bw*.2}" y="${96-h}" width="${bw*.6}" height="${Math.max(h,v?2:0)}" rx="3" fill="var(--brand)"/><text x="${i*bw+bw/2}" y="${96-h-4}" text-anchor="middle" style="font-size:10px;fill:var(--ink-2);font-family:var(--f-mono)">${v||''}</text><text x="${i*bw+bw/2}" y="112" text-anchor="middle" class="axis" style="font-size:10px">${MS[m]}</text>`;}).join('')}<line x1="0" x2="260" y1="96" y2="96" class="gridl"/></svg></div>
     <div><h4>5 ครั้งล่าสุด</h4><ul class="mini-list">${R.slice(0,5).map(r=>`<li><span class="d">${r.date}<br>${r.t||''}</span><span>${esc(r.fault)}<br><span style="color:var(--ink-3);font-size:12px">${esc(r.loc||'-')}, <span class="pill p-${r.out}">${OUTN[r.out]}</span></span></span></li>`).join('')}</ul></div>
-  </div>`;
+  </div>
+  <h4 style="margin-top:16px">เส้นเวลาของขบวนนี้ทั้งปี</h4><div class="tlbig">${cats.map(([k])=>tlRow(R.filter(r=>r.cat===k),k,30)).join('')}</div>${tlAxis()}`;
+  bindTips(el);
   $('drillClose').onclick = ()=>{ S.emu=null; render(); };
 }
 
@@ -1009,7 +1146,7 @@ function renderCal(){
     for(let i=0;i<first;i++) cells += '<span class="cd empty"></span>';
     let tot=0;
     for(let d=1; d<=nd; d++){ const k=YEAR*10000+m*100+d, v=c.get(k)||0, i=rampIdx(v,max); tot+=v;
-      cells += `<button type="button" class="cd${S.day===k?' sel':''}" data-k="${k}" style="background:${RAMP[i]};color:${i>=4?'#fff':'var(--ink-3)'}" data-tip="${d} ${MTH[m]}, <b>${v}</b> ครั้ง" aria-label="${d} ${MTH[m]} ${v} ครั้ง">${d}</button>`; }
+      cells += `<button type="button" class="cd${S.day===k?' sel':''}" data-k="${k}" style="background:${RAMP[i]};color:${i>=4?rampInk(i):'var(--ink-3)'}" data-tip="${d} ${MTH[m]}, <b>${v}</b> ครั้ง" aria-label="${d} ${MTH[m]} ${v} ครั้ง">${d}</button>`; }
     return `<div class="calm"><h4>${MTH[m]}<span>${tot}</span></h4><div class="calg">${cells}</div></div>`;
   }).join('');
   $('cal').querySelectorAll('.cd[data-k]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; S.day = S.day===k?null:k; render(); if(S.day) document.getElementById('sec-table').scrollIntoView({behavior:'smooth'}); });
@@ -1317,7 +1454,7 @@ const ASKS=[
 ];
 $('asks').innerHTML = ASKS.map(([t],i)=>`<button type="button" class="ask" data-i="${i}"><span>${t}</span>${ICON('arrow')}</button>`).join('');
 $('asks').querySelectorAll('.ask').forEach(b=>b.onclick=()=>{ const [,f,sec]=ASKS[+b.dataset.i];
-  Object.assign(S,{cat:'',line:'',out:'',q:'',emu:null,st:'',zone:'',day:null}); S.months.clear(); $('fq').value=''; f(); save(); render();
+  Object.assign(S,{cat:'',line:'',out:'',q:'',emu:null,st:'',zone:'',day:null,slot:null}); S.months.clear(); $('fq').value=''; f(); save(); render();
   const t=$(sec); if(t) window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:RM?'auto':'smooth'}); });
 
 /* ---------- hero art ---------- */
@@ -1386,240 +1523,255 @@ $('asks').querySelectorAll('.ask').forEach(b=>b.onclick=()=>{ const [,f,sec]=ASK
 })();
 
 /* ---------- 3D city ---------- */
-const V3 = {inited:false, visible:false, failed:false, labels:true, shadows:true, run:true, ch:0, tour:null};
+const STNAME={CEN:'สยาม',N1:'ราชเทวี',N2:'พญาไท',N3:'อนุสาวรีย์ชัยสมรภูมิ',N4:'สนามเป้า',N5:'อารีย์',N7:'สะพานควาย',N8:'หมอชิต',N9:'ห้าแยกลาดพร้าว',N10:'พหลโยธิน 24',N11:'รัชโยธิน',N12:'เสนานิคม',N13:'มหาวิทยาลัยเกษตรศาสตร์',N14:'กรมป่าไม้',N15:'บางบัว',N16:'กรมทหารราบที่ 11',N17:'วัดพระศรีมหาธาตุ',N18:'พหลโยธิน 59',N19:'สายหยุด',N20:'สะพานใหม่',N21:'โรงพยาบาลภูมิพลอดุลยเดช',N22:'พิพิธภัณฑ์กองทัพอากาศ',N23:'แยก คปอ.',N24:'คูคต',
+ E1:'ชิดลม',E2:'เพลินจิต',E3:'นานา',E4:'อโศก',E5:'พร้อมพงษ์',E6:'ทองหล่อ',E7:'เอกมัย',E8:'พระโขนง',E9:'อ่อนนุช',E10:'บางจาก',E11:'ปุณณวิถี',E12:'อุดมสุข',E13:'บางนา',E14:'แบริ่ง',E15:'สำโรง',E16:'ปู่เจ้า',E17:'ช้างเอราวัณ',E18:'โรงเรียนนายเรือ',E19:'ปากน้ำ',E20:'ศรีนครินทร์',E21:'แพรกษา',E22:'สายลวด',E23:'เคหะฯ',
+ W1:'สนามกีฬาแห่งชาติ',S1:'ราชดำริ',S2:'ศาลาแดง',S3:'ช่องนนทรี',S4:'เซนต์หลุยส์',S5:'สุรศักดิ์',S6:'สะพานตากสิน',S7:'กรุงธนบุรี',S8:'วงเวียนใหญ่',S9:'โพธิ์นิมิตร',S10:'ตลาดพลู',S11:'วุฒากาศ',S12:'บางหว้า'};
+// ทิศจากสถานีสยามโดยประมาณ [ตะวันออก, เหนือ] ใช้วางแนวเส้นทาง ระยะห่างในฉากเท่ากันทุกสถานี
+const GEO={CEN:[100.5341,13.7456],N1:[100.5316,13.7519],N2:[100.5338,13.7569],N3:[100.5371,13.7628],N4:[100.5421,13.7727],N5:[100.5446,13.7797],N7:[100.5497,13.7938],N8:[100.5538,13.8026],N9:[100.562,13.8166],N10:[100.5665,13.8241],N11:[100.5698,13.8298],N12:[100.5737,13.8365],N13:[100.5772,13.8421],N14:[100.5815,13.8503],N15:[100.5852,13.8562],N16:[100.592,13.8674],N17:[100.5968,13.8753],N18:[100.6008,13.8826],N19:[100.6043,13.8886],N20:[100.6093,13.8967],N21:[100.617,13.9107],N22:[100.6217,13.918],N23:[100.6258,13.9249],N24:[100.6466,13.9324],
+ E1:[100.543,13.7441],E2:[100.5488,13.743],E3:[100.5553,13.7406],E4:[100.5603,13.737],E5:[100.5697,13.7304],E6:[100.5784,13.7242],E7:[100.5852,13.7195],E8:[100.5913,13.7152],E9:[100.601,13.7056],E10:[100.6053,13.6967],E11:[100.609,13.6892],E12:[100.6095,13.6799],E13:[100.6047,13.6682],E14:[100.6018,13.6613],E15:[100.5958,13.6466],E16:[100.592,13.6375],E17:[100.59,13.6212],E18:[100.5949,13.6085],E19:[100.5966,13.602],E20:[100.609,13.5921],E21:[100.608,13.5842],E22:[100.6056,13.5775],E23:[100.6077,13.5676],
+ W1:[100.5291,13.7465],S1:[100.5394,13.7395],S2:[100.5344,13.7285],S3:[100.5294,13.7236],S4:[100.5267,13.7208],S5:[100.5215,13.7193],S6:[100.514,13.7188],S7:[100.5028,13.7209],S8:[100.4953,13.7212],S9:[100.486,13.7192],S10:[100.4766,13.7142],S11:[100.4688,13.713],S12:[100.4578,13.7207]};
+const V3 = {inited:false, visible:false, failed:false, labels:true, run:true, night:false, byCat:false, ride:false, month:null, play:null, sel:null, ch:0, tour:null};
 function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
-function heatHex(t){ // 0..1 : lime -> amber -> red
-  const a=[0x8c,0xc6,0x3f], b=[0xf0,0xb4,0x29], c=[0xe0,0x48,0x3e];
-  const [p,q,k] = t<.5 ? [a,b,t/.5] : [b,c,(t-.5)/.5];
-  return (Math.round(p[0]+(q[0]-p[0])*k)<<16)|(Math.round(p[1]+(q[1]-p[1])*k)<<8)|Math.round(p[2]+(q[2]-p[2])*k);
-}
+const V3CH=['ทั้งสาย','บางหว้า S12','สยาม CEN','คูคต N24','เคหะฯ E23','ลานจอด EMU'];
 function init3D(){
   const box=$('v3');
   if(!window.THREE || !THREE.OrbitControls){ box.innerHTML='<div class="v3-off">ฉาก 3 มิติต้องต่ออินเทอร์เน็ตตอนเปิดหน้า เพื่อโหลดตัวแสดงผล ลองเปิดใหม่ตอนต่อเน็ตอยู่</div>'; return; }
   let renderer;
-  try{ renderer=new THREE.WebGLRenderer({antialias:true}); }catch(e){ box.innerHTML='<div class="v3-off">เครื่องนี้เปิดกราฟิก 3 มิติ (WebGL) ไม่ได้</div>'; return; }
-  V3.inited=true;
-  const W=()=>box.clientWidth, H=()=>box.clientHeight;
-  renderer.setPixelRatio(Math.min(1.6,window.devicePixelRatio||1)); renderer.setSize(W(),H());
-  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  try{ renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}); }catch(e){ box.innerHTML='<div class="v3-off">เครื่องนี้เปิดกราฟิก 3 มิติ (WebGL) ไม่ได้</div>'; return; }
+  const T=THREE, V=(x,y,z)=>new T.Vector3(x,y,z), W=()=>box.clientWidth||1, H=()=>box.clientHeight||1, FOV=32, small=W()<640;
+  renderer.setPixelRatio(Math.min(small?1.75:2,window.devicePixelRatio||1)); renderer.setSize(W(),H());
+  renderer.outputEncoding=T.sRGBEncoding; renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
   box.appendChild(renderer.domElement);
-  const scene=new THREE.Scene();
-  const cam=new THREE.PerspectiveCamera(42,W()/H(),1,3000);
-  const ctl=new THREE.OrbitControls(cam,renderer.domElement);
-  ctl.enableDamping=true; ctl.dampingFactor=.08; ctl.maxPolarAngle=1.42; ctl.minDistance=25; ctl.maxDistance=900; ctl.screenSpacePanning=false;
-  const hemi=new THREE.HemisphereLight(0xffffff,0x8fa694,.8); scene.add(hemi);
-  const sun=new THREE.DirectionalLight(0xfff4e0,.85); sun.position.set(-220,320,160); sun.castShadow=true;
-  sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-420,right:420,top:420,bottom:-420,near:20,far:1200}); sun.shadow.bias=-.0006;
-  scene.add(sun);
+  const scene=new T.Scene(), cam=new T.PerspectiveCamera(FOV,W()/H(),2,7000), ctl=new T.OrbitControls(cam,renderer.domElement);
+  ctl.enableDamping=true; ctl.dampingFactor=.08; ctl.maxPolarAngle=1.38; ctl.minDistance=45; ctl.maxDistance=2600; ctl.screenSpacePanning=false;
+  const hemi=new T.HemisphereLight(0xffffff,0x6f8a72,.6), sun=new T.DirectionalLight(0xfff0d8,1.6); scene.add(hemi,sun,sun.target);
+  sun.castShadow=true; sun.shadow.mapSize.set(small?2048:4096,small?2048:4096); Object.assign(sun.shadow.camera,{left:-760,right:760,top:620,bottom:-620,near:50,far:2400}); sun.shadow.bias=-.0008; sun.shadow.normalBias=.6;
+  const C=c=>new T.Color(c).convertSRGBToLinear();
+  const M=(c,o)=>{ const m=new T.MeshStandardMaterial(Object.assign({roughness:.85,metalness:0},o)); m.color.copy(C(c)); return m; };
+  const dummy=new T.Object3D();
+  const inst=(geo,mat,list,cast,recv)=>{ const m=new T.InstancedMesh(geo,mat,Math.max(1,list.length)); list.forEach((o,i)=>{ dummy.position.set(o.x,o.y,o.z); dummy.rotation.set(0,o.a||0,0); dummy.scale.set(o.sx||1,o.sy||1,o.sz||1); dummy.updateMatrix(); m.setMatrixAt(i,dummy.matrix); if(o.c) m.setColorAt(i,C(o.c)); }); m.count=list.length; m.castShadow=!!cast; m.receiveShadow=!!recv; m.frustumCulled=false; scene.add(m); return m; };
 
-  /* ---- materials ---- */
-  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
-  const mGround=M(0xdfe8dc), mRoad=M(0xc7cfc6), mDeck=M(0xe9ece6), mPier=M(0xcfd5cd), mPlat=M(0xf4f4f0), mRoof=M(0x2f7d4a,{roughness:.6});
-  const mTree=M(0x5fa86b), mTrunk=M(0x8a7457), mRail=M(0x9aa49c,{metalness:.3});
-  const bCols=[0xf3efe6,0xe7ece9,0xdfe6ee,0xefe6dc,0xe9e3ef,0xd9e4dc];
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),mGround); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+  /* ---- layout : ทิศจริงโดยประมาณ ระยะเท่ากัน ---- */
+  const SP=28, dir=(a,b)=>{ const x=(GEO[b][0]-GEO[a][0])*.971, z=-(GEO[b][1]-GEO[a][1]), l=Math.hypot(x,z); return [x/l,z/l]; };
+  const lay=(ids,p0)=>{ const o={[ids[0]]:p0}; for(let i=1;i<ids.length;i++){ const d=dir(ids[i-1],ids[i]), q=o[ids[i-1]]; o[ids[i]]=V(q.x+d[0]*SP,0,q.z+d[1]*SP); } return o; };
+  const north=SUK.filter(s=>s[0]==='N'&&GEO[s]).sort((a,b)=>a.slice(1)-b.slice(1)), east=SUK.filter(s=>s[0]==='E').sort((a,b)=>a.slice(1)-b.slice(1)), south=SIL.filter(s=>s[0]==='S').sort((a,b)=>a.slice(1)-b.slice(1));
+  const P=Object.assign(lay(['CEN',...north],V(0,0,0)),lay(['CEN',...east],V(0,0,0)));
+  const PS=Object.assign(lay(['CEN',...south],V(-3,0,15)),lay(['CEN','W1'],V(-3,0,15)));
+  const sukIds=[...north.slice().reverse(),'CEN',...east], silIds=['W1','CEN',...south];
+  const Y1=11, Y2=17;
+  const mkPath=(ids,pos,y)=>{ const pts=ids.map(s=>pos[s]), cv=new T.CatmullRomCurve3(pts,false,'centripetal'); const D=(ids.length-1)*24; cv.arcLengthDivisions=D; const L=cv.getLengths(D), tot=L[D];
+    return {ids,cv,y,tot,stops:ids.map((s,i)=>L[i*24]),at(d){ const u=Math.max(0,Math.min(1,d/tot)), p=cv.getPointAt(u), t=cv.getTangentAt(u); return {p,t,a:Math.atan2(t.x,t.z)}; }}; };
+  const suk=mkPath(sukIds,P,Y1), sil=mkPath(silIds,PS,Y2), paths=[suk,sil];
+  const box3=new T.Box3().setFromPoints([...Object.values(P),...Object.values(PS)]), mid=box3.getCenter(V(0,0,0));
+  sun.target.position.copy(mid);
 
-  /* ---- label sprite ---- */
-  const label=(text,{size=34,color='#16261b',bg=null,scale=1}={})=>{
-    const c=document.createElement('canvas'), g=c.getContext('2d'); const f=`600 ${size}px "IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif`;
-    g.font=f; const w=Math.ceil(g.measureText(text).width)+(bg?30:10), h=size+(bg?20:10); c.width=w; c.height=h; g.font=f;
-    if(bg){ g.fillStyle=bg; const r=h/2; g.beginPath(); g.moveTo(r,0); g.arcTo(w,0,w,h,r); g.arcTo(w,h,0,h,r); g.arcTo(0,h,0,0,r); g.arcTo(0,0,w,0,r); g.fill(); }
-    else { g.lineWidth=7; g.strokeStyle='rgba(255,255,255,.92)'; g.textBaseline='middle'; g.textAlign='center'; g.strokeText(text,w/2,h/2+1); }
-    g.fillStyle=color; g.textBaseline='middle'; g.textAlign='center'; g.fillText(text,w/2,h/2+1);
-    const t=new THREE.CanvasTexture(c); t.minFilter=THREE.LinearFilter;
-    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthWrite:false,transparent:true})); s.scale.set(w/h*6*scale,6*scale,1); s.renderOrder=5; return s;
-  };
-  const labelsG=new THREE.Group(); scene.add(labelsG);
-
-  /* ---- layout (stylised map) ---- */
-  const sp=14, DY=10, P={};
-  SUK.forEach(st=>{ if(st==='CEN') P[st]=new THREE.Vector3(0,0,0); else if(st[0]==='N') P[st]=new THREE.Vector3(0,0,-(+st.slice(1))*sp); else P[st]=new THREE.Vector3((+st.slice(1))*sp,0,0); });
-  const PS={W1:new THREE.Vector3(-sp,0,9), CEN:new THREE.Vector3(0,0,9)};
-  for(let i=1;i<=12;i++) PS['S'+i]= i<=5 ? new THREE.Vector3(7,0,9+i*sp) : new THREE.Vector3(7-(i-5)*sp,0,9+5*sp+8);
-  const sukPts=SUK.map(s=>P[s]), silPts=SIL.map(s=>PS[s]);
-
-  /* ---- viaduct ---- */
-  const viaduct=(pts,col,y)=>{
-    for(let i=0;i<pts.length-1;i++){ const a=pts[i], b=pts[i+1]; const L=a.distanceTo(b); const mid=a.clone().add(b).multiplyScalar(.5); const ang=Math.atan2(b.x-a.x,b.z-a.z);
-      const d=new THREE.Mesh(new THREE.BoxGeometry(6.4,1.3,L+.6),mDeck); d.position.set(mid.x,y,mid.z); d.rotation.y=ang; d.castShadow=d.receiveShadow=true; scene.add(d);
-      [-1.6,1.6].forEach(off=>{ const r=new THREE.Mesh(new THREE.BoxGeometry(.5,.35,L+.6),mRail); r.position.set(mid.x+Math.cos(ang)*off,y+.8,mid.z-Math.sin(ang)*off); r.rotation.y=ang; scene.add(r); });
-      const s=new THREE.Mesh(new THREE.BoxGeometry(6.6,.5,L+.6),M(col,{roughness:.6})); s.position.set(mid.x,y-.75,mid.z); s.rotation.y=ang; scene.add(s);
-      const p=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.4,y-.6,10),mPier); p.position.set(mid.x,(y-.6)/2,mid.z); p.castShadow=true; scene.add(p);
-    } };
-  viaduct(sukPts,0x8cc63f,DY); viaduct(silPts,0x1f8f4a,DY+6);
-  // road under the lines
-  const road=(a,b)=>{ const L=a.distanceTo(b), mid=a.clone().add(b).multiplyScalar(.5); const r=new THREE.Mesh(new THREE.BoxGeometry(16,.12,L+16),mRoad); r.position.set(mid.x,.06,mid.z); r.rotation.y=Math.atan2(b.x-a.x,b.z-a.z); r.receiveShadow=true; scene.add(r); };
-  road(P.N24,P.CEN); road(P.CEN,P.E23); road(PS.W1,PS.S5); road(PS.S5,PS.S6); road(PS.S6,PS.S12);
+  /* ---- ribbons ---- */
+  const sweep=(cv,prof,n,mat,cast,recv,closed)=>{ const v=[], ring=[]; for(let i=0;i<=n;i++){ const p=cv.getPointAt(i/n), t=cv.getTangentAt(i/n), l=Math.hypot(t.x,t.z)||1, nx=t.z/l, nz=-t.x/l; ring.push(prof.map(([o,y])=>[p.x+nx*o,p.y+y,p.z+nz*o])); }
+    const m=closed?prof.length:prof.length-1; for(let i=0;i<n;i++) for(let j=0;j<m;j++){ const k=(j+1)%prof.length, a=ring[i][j], b=ring[i][k], c=ring[i+1][k], d=ring[i+1][j]; v.push(...a,...b,...c,...a,...c,...d); }
+    const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(v,3)); g.computeVertexNormals(); mat.side=T.DoubleSide; const o=new T.Mesh(g,mat); o.castShadow=!!cast; o.receiveShadow=!!recv; o.frustumCulled=false; scene.add(o); return o; };
+  const mGround=M('#cfdcc6'), mRoad=M('#8d9891'), mLine=M('#f4f3ea'), mWater=M('#5aa9b5',{roughness:.5}), mBank=M('#e6e2d0'), mDeck=M('#e9e8e0'), mPier=M('#c9cdc4'), mPark=M('#8fbf7a');
+  const ground=new T.Mesh(new T.CircleGeometry(4200,64),mGround); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+  const cr=PS.S6.clone().add(PS.S7).multiplyScalar(.5);
+  const river=new T.CatmullRomCurve3([V(cr.x-2200,0,cr.z-700),V(cr.x-700,0,cr.z-330),V(cr.x-330,0,cr.z-190),V(cr.x-120,0,cr.z-150),V(cr.x-20,0,cr.z-80),V(cr.x,0,cr.z),V(cr.x+20,0,cr.z+75),V(cr.x-40,0,cr.z+150),V(cr.x+30,0,cr.z+235),V(cr.x-30,0,cr.z+330),V(cr.x-90,0,cr.z+640),V(cr.x+500,0,cr.z+2200)],false,'centripetal');
+  sweep(river,[[-18,.05],[18,.05]],320,mBank,0,1); sweep(river,[[-14,.14],[14,.14]],320,mWater,0,1);
+  const rivPts=river.getSpacedPoints(420), nearRiver=(x,z,l)=>rivPts.some(p=>Math.hypot(p.x-x,p.z-z)<l);
+  paths.forEach(pt=>{ const n=pt.ids.length*8;
+    sweep(pt.cv,[[-8.5,.2],[8.5,.2]],n,mRoad,0,1); [-4.2,4.2].forEach(o=>sweep(pt.cv,[[o-.25,.28],[o+.25,.28]],n,mLine,0,0));
+    const y=pt.y, m=M(pt===suk?'#7ac143':'#0f8a4b',{roughness:.5});
+    sweep(pt.cv,[[-3.6,y],[3.6,y],[2.4,y-1.7],[-2.4,y-1.7]],n,mDeck,1,1,true);
+    [-1,1].forEach(s=>sweep(pt.cv,[[s*3.7,y-.5],[s*3.7,y+1.3],[s*3.3,y+1.3],[s*3.3,y-.5]],n,m,0,0,true));
+    [-2.3,-.9,.9,2.3].forEach(o=>sweep(pt.cv,[[o-.13,y+.12],[o+.13,y+.12]],n,M('#6d7a72',{metalness:.4,roughness:.4}),0,0)); });
+  const piers=[]; paths.forEach(pt=>{ for(let d=5;d<pt.tot;d+=9.5){ const q=pt.at(d); if(nearRiver(q.p.x,q.p.z,11)) continue; piers.push({x:q.p.x,y:(pt.y-1.7)/2,z:q.p.z,sy:pt.y-1.7}); } });
+  inst(new T.CylinderGeometry(.85,1.05,1,10),mPier,piers,1,1);
 
   /* ---- stations ---- */
-  const beacons=[]; const stationAt=(pos,y,ang,st,withBeacon)=>{
-    const g=new THREE.Group(); g.position.set(pos.x,y,pos.z); g.rotation.y=ang;
-    const plat=new THREE.Mesh(new THREE.BoxGeometry(13,1,9),mPlat); plat.position.y=.2; plat.castShadow=plat.receiveShadow=true; g.add(plat);
-    const roof=new THREE.Mesh(new THREE.BoxGeometry(14,.6,10),mRoof); roof.position.y=5.4; roof.castShadow=true; g.add(roof);
-    [[-6,-4],[6,-4],[-6,4],[6,4]].forEach(([x,z])=>{ const c=new THREE.Mesh(new THREE.BoxGeometry(.5,5,.5),mPier); c.position.set(x,2.9,z); g.add(c); });
-    scene.add(g);
-    if(withBeacon){
-      const mat=new THREE.MeshStandardMaterial({color:0x8cc63f,emissive:0x8cc63f,emissiveIntensity:.55,transparent:true,opacity:.9,roughness:.4});
-      const b=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,1,18),mat); b.position.set(pos.x,y+6,pos.z); b.userData={kind:'st',st,h:.1,th:.1,base:y+6};
-      const glow=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,1,18,1,true),new THREE.MeshBasicMaterial({color:0x8cc63f,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide})); b.add(glow);
-      const ring=new THREE.Mesh(new THREE.RingGeometry(4,5.2,32),new THREE.MeshBasicMaterial({color:0xe0483e,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false})); ring.rotation.x=-Math.PI/2; ring.position.set(pos.x,y+6.1,pos.z); scene.add(ring);
-      b.userData.ring=ring; b.userData.glow=glow; scene.add(b); beacons.push(b);
-      const tag=label('0',{size:30,color:'#fff',bg:'#1f7a3f',scale:.85}); tag.visible=false; scene.add(tag); b.userData.tag=tag;
-      const code=label(st,{size:28,color:'#3c4d41',scale:.75}); code.position.set(pos.x+(st[0]==='N'?-11:0),y-3,pos.z+(st[0]==='N'?0:8)); labelsG.add(code);
-    }
-  };
-  const angOf=(pts,i)=>{ const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)]; return Math.atan2(b.x-a.x,b.z-a.z); };
-  SUK.forEach((st,i)=>stationAt(P[st],DY,angOf(sukPts,i),st,true));
-  SIL.forEach((st,i)=>stationAt(PS[st],DY+6,angOf(silPts,i),st,st!=='CEN'));
-  [['คูคต N24',P.N24.clone().add(new THREE.Vector3(0,26,-14))],['เคหะฯ E23',P.E23.clone().add(new THREE.Vector3(16,26,0))],['สยาม CEN',new THREE.Vector3(22,34,-22)],
-   ['สนามกีฬาฯ W1',PS.W1.clone().add(new THREE.Vector3(-16,26,0))],['บางหว้า S12',PS.S12.clone().add(new THREE.Vector3(-16,30,0))]]
-    .forEach(([t,p])=>{ const l=label(t,{size:34,color:'#16261b',scale:1.4}); l.position.copy(p); labelsG.add(l); });
+  const plats=[], roofs=[[],[]]; const ST=[];
+  paths.forEach((pt,li)=>pt.ids.forEach((st,i)=>{ const q=pt.at(pt.stops[i]); plats.push({x:q.p.x,y:pt.y+.7,z:q.p.z,a:q.a}); roofs[li].push({x:q.p.x,y:pt.y+1.4,z:q.p.z,a:q.a});
+    if(st==='CEN'&&li) return; ST.push({st,x:q.p.x,z:q.p.z,base:(st==='CEN'?Y2:pt.y)+7,h:0,segs:CATS.map(()=>0),tgt:CATS.map(()=>0),line:li}); }));
+  inst(new T.BoxGeometry(9.6,1,12.5),M('#f3f2ea'),plats,1,1);
+  const arc=new T.Shape(); arc.moveTo(-5.2,2.6); arc.quadraticCurveTo(0,6.6,5.2,2.6); arc.lineTo(4.9,2.3); arc.quadraticCurveTo(0,5.9,-4.9,2.3); const rg=new T.ExtrudeGeometry(arc,{depth:12.8,bevelEnabled:false,curveSegments:10}); rg.translate(0,0,-6.4);
+  const mRoof=[M('#6fb53a',{roughness:.45}),M('#0f7d45',{roughness:.45})]; roofs.forEach((r,i)=>inst(rg,mRoof[i],r,1,0));
+  const cols=[]; roofs.flat().forEach(r=>[[-4.6,-5],[4.6,-5],[-4.6,5],[4.6,5]].forEach(([a,b])=>cols.push({x:r.x+Math.cos(r.a)*a+Math.sin(r.a)*b,y:r.y+1.1,z:r.z-Math.sin(r.a)*a+Math.cos(r.a)*b}))); inst(new T.BoxGeometry(.4,2.8,.4),mPier,cols,0,0);
 
-  /* ---- trains ---- */
-  const sideTex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=64; const g=c.getContext('2d');
-    g.fillStyle='#f7f8f6'; g.fillRect(0,0,256,64); g.fillStyle='#8cc63f'; g.fillRect(0,40,256,8); g.fillStyle='#1f7a3f'; g.fillRect(0,48,256,6);
-    g.fillStyle='#24362b'; for(let x=14;x<240;x+=46){ g.fillRect(x,12,30,20); } g.fillStyle='#b9c2bb'; g.fillRect(118,10,20,34);
-    const t=new THREE.CanvasTexture(c); return t; })();
-  const mSide=new THREE.MeshStandardMaterial({map:sideTex,roughness:.5}), mTop=M(0xdfe3df,{roughness:.6}), mEnd=M(0x24362b,{roughness:.4});
-  const carGeo=new THREE.BoxGeometry(2.9,3.1,9.2);
-  const makeTrain=(roofMat)=>{ const g=new THREE.Group(); for(let i=0;i<4;i++){ const c=new THREE.Mesh(carGeo,[mSide,mSide,roofMat||mTop,mTop,mEnd,mEnd]); c.position.z=(i-1.5)*9.6; c.castShadow=true; g.add(c); } return g; };
-  const pathOf=pts=>{ const seg=[]; let tot=0; for(let i=0;i<pts.length-1;i++){ const l=pts[i].distanceTo(pts[i+1]); seg.push(l); tot+=l; } return {pts,seg,tot}; };
-  const at=(path,d,off,y)=>{ d=Math.max(0,Math.min(path.tot-.001,d)); let i=0; while(d>path.seg[i]){ d-=path.seg[i]; i++; } const a=path.pts[i], b=path.pts[i+1]; const t=d/path.seg[i];
-    const ang=Math.atan2(b.x-a.x,b.z-a.z); return {x:a.x+(b.x-a.x)*t+Math.cos(ang)*off, y, z:a.z+(b.z-a.z)*t-Math.sin(ang)*off, ang}; };
-  const runners=[]; const pSuk=pathOf(sukPts), pSil=pathOf(silPts);
-  [[pSuk,DY,.0],[pSuk,DY,.5],[pSuk,DY,.25],[pSil,DY+6,.1],[pSil,DY+6,.6]].forEach(([path,y,ph])=>{ const tr=makeTrain(); scene.add(tr); runners.push({tr,path,y,u:ph*2}); });
-  const placeRunner=r=>{ const u=r.u%2, fwd=u<1, d=(fwd?u:2-u)*r.path.tot; const p1=at(r.path,d,fwd?1.6:-1.6,r.y+2.4), p2=at(r.path,d+(fwd?6:-6),fwd?1.6:-1.6,r.y+2.4);
-    r.tr.position.set(p1.x,p1.y,p1.z); r.tr.lookAt(p2.x,p1.y,p2.z); };
-
-  /* ---- depot: 98 trains ---- */
-  const DEP={x:-360,z:-380}, cols=7, gapX=44, gapZ=8;
-  const depotTrains=[];
-  const pad=new THREE.Mesh(new THREE.BoxGeometry(cols*gapX+30,.3,Math.ceil(MAXEMU/cols)*gapZ+30),M(0xd3dbd2)); pad.position.set(DEP.x+(cols-1)*gapX/2,.15,DEP.z+(Math.ceil(MAXEMU/cols)-1)*gapZ/2); pad.receiveShadow=true; scene.add(pad);
-  const shed=new THREE.Mesh(new THREE.BoxGeometry(cols*gapX+20,1,40),M(0x2f7d4a,{transparent:true,opacity:.28})); shed.position.set(pad.position.x,16,DEP.z-6); scene.add(shed);
-  for(let e=1;e<=MAXEMU;e++){ const i=e-1, c=i%cols, r=Math.floor(i/cols); const x=DEP.x+c*gapX, z=DEP.z+r*gapZ;
-    const rail=new THREE.Mesh(new THREE.BoxGeometry(42,.25,3.4),mRail); rail.position.set(x,.4,z); scene.add(rail);
-    const roof=M(0xdfe3df,{roughness:.5}); const tr=makeTrain(roof); tr.rotation.y=Math.PI/2; tr.position.set(x,2.1,z); scene.add(tr);
-    const mat=new THREE.MeshStandardMaterial({color:0x8cc63f,emissive:0x8cc63f,emissiveIntensity:.55,transparent:true,opacity:.92});
-    const pole=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,1,12),mat); pole.position.set(x,3.7,z); pole.userData={kind:'emu',emu:e,h:.1,th:.1,base:3.7,roof}; scene.add(pole); depotTrains.push(pole);
-    const tag=label('0',{size:30,color:'#fff',bg:'#1f7a3f',scale:.8}); tag.visible=false; scene.add(tag); pole.userData.tag=tag;
-    const num=label(String(e),{size:26,color:'#4a5c4f',scale:.6}); num.position.set(x-24,1.5,z); labelsG.add(num); }
-  const depLabel=label('ลานจอด EMU 98 ขบวน',{size:36,scale:1.6}); depLabel.position.set(pad.position.x,30,DEP.z-26); labelsG.add(depLabel);
-  // spur line from N24 to depot
-  viaduct([P.N24, new THREE.Vector3(-60,0,P.N24.z-20), new THREE.Vector3(DEP.x+cols*gapX-10,0,DEP.z+20)],0x8cc63f,DY-6);
+  /* ---- depot : ลานจอดจำลองข้างหมอชิต ---- */
+  const NC=14, NR=Math.ceil(MAXEMU/NC), GX=17, GZ=11, n8=P.N8||P.N7, DEP={x:n8.x-70-(NC-1)*GX,z:n8.z-70};
+  const dC=V(DEP.x+(NC-1)*GX/2,0,DEP.z+(NR-1)*GZ/2), dW=NC*GX+16, dH=NR*GZ+16, inDep=(x,z,m)=>Math.abs(x-dC.x)<dW/2+m&&Math.abs(z-dC.z)<dH/2+m;
+  const pad=new T.Mesh(new T.BoxGeometry(dW,.8,dH),M('#b9c4ba')); pad.position.set(dC.x,.4,dC.z); pad.receiveShadow=true; scene.add(pad);
+  const spur=new T.CatmullRomCurve3([V(n8.x-4,0,n8.z+3),V(n8.x-28,0,n8.z+2),V(dC.x+dW/2-4,0,dC.z)]); sweep(spur,[[-3,1],[3,1]],20,M('#a7b2a9'),0,1);
+  const EM=[]; for(let e=1;e<=MAXEMU;e++){ const i=e-1; EM.push({emu:e,x:DEP.x+(i%NC)*GX,z:DEP.z+Math.floor(i/NC)*GZ,h:0,t:0}); }
+  const carM=M('#ffffff',{roughness:.45}); const depCars=inst(new T.BoxGeometry(13.5,2.8,3.2),carM,EM.map(e=>({x:e.x,y:2.4,z:e.z,c:'#f4f5f1'})),1,1);
+  inst(new T.BoxGeometry(13.6,.8,3.3),M('#26382d',{roughness:.3}),EM.map(e=>({x:e.x,y:2.9,z:e.z})),0,0);
+  inst(new T.BoxGeometry(15.5,.15,2),M('#7d8a81'),EM.map(e=>({x:e.x,y:.88,z:e.z})),0,1);
 
   /* ---- city ---- */
-  let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
-  const segs=[...sukPts.slice(0,-1).map((p,i)=>[p,sukPts[i+1]]), ...silPts.slice(0,-1).map((p,i)=>[p,silPts[i+1]])];
-  const near=(x,z,lim)=>segs.some(([a,b])=>{ const ab=new THREE.Vector2(b.x-a.x,b.z-a.z), ap=new THREE.Vector2(x-a.x,z-a.z); const t=Math.max(0,Math.min(1,ap.dot(ab)/ab.lengthSq())); return Math.hypot(x-(a.x+ab.x*t),z-(a.z+ab.y*t))<lim; });
-  const inDepot=(x,z)=>x>DEP.x-40 && x<DEP.x+cols*gapX+20 && z>DEP.z-60 && z<DEP.z+Math.ceil(MAXEMU/cols)*gapZ+40;
-  for(let n=0;n<420;n++){ const x=-420+rnd()*800, z=-420+rnd()*580; if(near(x,z,17)||inDepot(x,z)) continue;
-    if(rnd()<.32){ const t=new THREE.Group(); const tr=new THREE.Mesh(new THREE.CylinderGeometry(.5,.6,3,6),mTrunk); tr.position.y=1.5; const cr=new THREE.Mesh(new THREE.IcosahedronGeometry(3+rnd()*1.6,0),mTree); cr.position.y=5; cr.castShadow=true; t.add(tr,cr); t.position.set(x,0,z); scene.add(t); continue; }
-    const w=8+rnd()*14, d=8+rnd()*14, h=6+Math.pow(rnd(),2.2)*(Math.hypot(x-60,z+40)<160?62:34)*(near(x,z,40)?.55:1);
-    const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(bCols[Math.floor(rnd()*bCols.length)],{roughness:.95})); b.position.set(x,h/2,z); b.castShadow=b.receiveShadow=true; scene.add(b); }
+  let seed=11; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const trk=paths.flatMap(p=>p.cv.getSpacedPoints(220)), dTrk=(x,z)=>{ let m=1e9; for(const p of trk){ const d=(p.x-x)**2+(p.z-z)**2; if(d<m) m=d; } return Math.sqrt(m); };
+  const win=(lit)=>{ const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d'); g.fillStyle=lit?'#000':'#fff'; g.fillRect(0,0,256,256); let s=5; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647; };
+    for(let y=0;y<8;y++) for(let x=0;x<8;x++){ const k=r(), w=r(); g.fillStyle=lit?(k<.42?(w<.7?'#ffd98a':'#dfeaff'):'#0b0f0d'):(k<.3?'#8fa9b2':k<.7?'#a5bbc1':'#7c969f'); g.fillRect(x*32+5,y*32+7,22,17); }
+    const t=new T.CanvasTexture(c); t.wrapS=t.wrapT=T.RepeatWrapping; t.encoding=T.sRGBEncoding; t.anisotropy=4; return t; };
+  const tW=win(false), tL=win(true), bMats=[];
+  const cls=[[4,3],[4,8],[5,20]].map(([u,v])=>{ const g=new T.BoxGeometry(1,1,1); g.translate(0,.5,0); const a=g.attributes.uv; for(let i=0;i<a.count;i++) a.setXY(i,a.getX(i)*u/8,a.getY(i)*v/8); const side=M('#ffffff',{map:tW,emissiveMap:tL,emissive:new T.Color(0xffffff),emissiveIntensity:0,roughness:.75}); bMats.push(side); return {g,m:[side,side,M('#ffffff'),M('#ffffff'),side,side],l:[]}; });
+  const pal=['#f2ece0','#dfe5e6','#e8d9c8','#cfdbe0','#efe6d6','#d9d3c7','#c7d3cb','#e6cdbb'], trees=[], tops=[], cbd=[P.CEN,P.E4||P.E3,PS.S3,PS.S5], park=[V((PS.S2.x+(P.E3||P.E2).x)/2+4,0,(PS.S2.z+(P.E3||P.E2).z)/2+12),V((P.N8||P.N7).x+44,0,(P.N8||P.N7).z)];
+  park.forEach((p,i)=>{ const m=new T.Mesh(new T.CircleGeometry(i?20:24,40),mPark); m.rotation.x=-Math.PI/2; m.position.set(p.x,.12,p.z); m.receiveShadow=true; scene.add(m); if(!i){ const w=new T.Mesh(new T.CircleGeometry(8,28),mWater); w.rotation.x=-Math.PI/2; w.position.set(p.x+4,.2,p.z); scene.add(w); } for(let k=0;k<30;k++){ const a=rnd()*6.28, r=11+rnd()*(i?8:12); trees.push({x:p.x+Math.cos(a)*r,z:p.z+Math.sin(a)*r,s:.8+rnd()*.7}); } });
+  const x0=box3.min.x-130, x1=box3.max.x+150, z0=box3.min.z-90, z1=box3.max.z+90;
+  for(let gx=x0;gx<x1;gx+=15.5) for(let gz=z0;gz<z1;gz+=15.5){ if(Math.round((gx-x0)/15.5)%5===4||Math.round((gz-z0)/15.5)%6===5) continue; const x=gx+(rnd()-.5)*4, z=gz+(rnd()-.5)*4, d=dTrk(x,z);
+    if(d<17||inDep(x,z,14)||nearRiver(x,z,27)||park.some(p=>Math.hypot(p.x-x,p.z-z)<34)) continue;
+    if(rnd()>Math.max(.26,1.1-d/170)) { if(rnd()<.35) trees.push({x,z,s:.8+rnd()*.8}); continue; }
+    const dc=Math.min(...cbd.map(p=>Math.hypot(p.x-x,p.z-z))), k=Math.max(0,1-dc/120), r=rnd();
+    let h=5+rnd()*7, c=0; if(r<.16+k*.42){ h=16+rnd()*14; c=1; } if(r<.02+k*.24&&d>21){ h=34+rnd()*32*(.5+k); c=2; }
+    // ฝั่งหน้ากล้อง (ตะวันตก) ให้เตี้ยไว้ จะได้ไม่บังเส้นทาง
+    if(d<48&&c===2){ h=24; c=1; }
+    const w=8.5+rnd()*4, q=8.5+rnd()*4; cls[c].l.push({x,y:0,z,sx:w,sy:h,sz:q,c:pal[Math.floor(rnd()*pal.length)]}); if(c) tops.push({x:x+(rnd()-.5)*3,y:h+1,z:z+(rnd()-.5)*3,sx:w*.4,sy:2,sz:q*.4}); }
+  cls.forEach(k=>inst(k.g,k.m,k.l,1,1)); inst(new T.BoxGeometry(1,1,1),M('#b8bfb9'),tops,1,0);
+  paths.forEach(pt=>{ for(let d=4;d<pt.tot;d+=6.5){ const q=pt.at(d); [-11.5,11.5].forEach(o=>{ const x=q.p.x+Math.cos(q.a)*o, z=q.p.z-Math.sin(q.a)*o; if(rnd()<.75&&dTrk(x,z)>10&&!nearRiver(x,z,17)&&!inDep(x,z,3)) trees.push({x,z,s:.55+rnd()*.35}); }); } });
+  inst(new T.CylinderGeometry(.3,.4,2.4,5),M('#8a7050'),trees.map(t=>({x:t.x,y:1.2*t.s,z:t.z,sx:t.s,sy:t.s,sz:t.s})),0,0);
+  inst(new T.IcosahedronGeometry(2.3,1),M('#ffffff',{flatShading:true}),trees.map(t=>({x:t.x,y:4*t.s,z:t.z,sx:t.s,sy:t.s*1.15,sz:t.s,a:rnd()*6,c:['#5f9f55','#79b463','#4f8f52'][Math.floor(rnd()*3)]})),1,0);
 
-  /* ---- interaction ---- */
-  const ray=new THREE.Raycaster(), mv=new THREE.Vector2(); let downAt=null;
-  const cv=renderer.domElement;
-  const pickables=()=>[...beacons,...depotTrains];
-  function hit(e){ const r=cv.getBoundingClientRect(); mv.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(mv,cam); const h=ray.intersectObjects(pickables(),false); return h.length?h[0].object:null; }
-  cv.addEventListener('pointerdown',e=>{ downAt=[e.clientX,e.clientY]; stopTour(); });
-  cv.addEventListener('pointerup',e=>{ if(downAt && Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<6){ const o=hit(e); if(o){ const u=o.userData; if(u.kind==='st'){ S.st=S.st===u.st?'':u.st; S.zone=''; } else { S.emu=S.emu===u.emu?null:u.emu; } hideTip(); render(); } } downAt=null; });
-  cv.addEventListener('pointermove',e=>{ if(e.buttons){ hideTip(); return; } const o=hit(e); cv.style.cursor=o?'pointer':'grab'; if(!o){ hideTip(); return; } const u=o.userData;
-    showTip(e,u.kind==='st'?`<b>${u.st}</b>${u.st==='CEN'?' (สยาม)':''} เกิดเหตุ <b>${u.n}</b> ครั้ง${u.rv?`<br>ที่ทางกลับรถ RVT ${u.rv} ครั้ง`:''}<br><span style="opacity:.75">กดเพื่อกรองสถานีนี้</span>`:`<b>EMU ${u.emu}</b> เสีย <b>${u.n}</b> ครั้ง<br><span style="opacity:.75">กดเพื่อดูประวัติขบวน</span>`); });
-  cv.addEventListener('pointerleave',hideTip);
+  /* ---- trains ---- */
+  const tex=(()=>{ const c=document.createElement('canvas'); c.width=256; c.height=80; const g=c.getContext('2d'); g.fillStyle='#fbfcfa'; g.fillRect(0,0,256,80); g.fillStyle='#22332a'; g.fillRect(0,16,256,28); g.fillStyle='#dfe5e0'; [44,122,200].forEach(x=>g.fillRect(x,12,18,52)); g.fillStyle='#7ac143'; g.fillRect(0,56,256,8); g.fillStyle='#0f7d45'; g.fillRect(0,64,256,7); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; return t; })();
+  const mS=M('#ffffff',{map:tex,roughness:.4,emissive:new T.Color(0xffffff),emissiveMap:tex,emissiveIntensity:0}), mT=M('#e4e8e4'), mE=M('#1c2b22',{roughness:.25}), cg=new T.BoxGeometry(2.1,2.5,5.6), mH=new T.MeshBasicMaterial({color:0xfff3c4});
+  const trains=[]; [[suk,8],[sil,4]].forEach(([pt,n])=>{ for(let i=0;i<n;i++){ const cars=[0,1,2,3].map(()=>{ const c=new T.Mesh(cg,[mS,mS,mT,mT,mE,mE]); scene.add(c); return c; }); const li=new T.Mesh(new T.BoxGeometry(1.7,.35,.2),mH); scene.add(li); trains.push({pt,cars,li,d:pt.tot*((i*2+.5)/n%1),s:i%2?1:-1,wait:0}); } });
+  const placeTrain=t=>{ const LL=23.4, base=Math.max(LL/2,Math.min(t.pt.tot-LL/2,t.d)); t.cars.forEach((c,i)=>{ const q=t.pt.at(base+(1.5-i)*5.9), o=t.s*1.6; c.position.set(q.p.x+Math.cos(q.a)*o,t.pt.y+1.6,q.p.z-Math.sin(q.a)*o); c.rotation.y=q.a; });
+    const f=t.cars[t.s>0?0:3], a=f.rotation.y+(t.s>0?0:Math.PI); t.li.position.set(f.position.x+Math.sin(a)*2.85,t.pt.y+1,f.position.z+Math.cos(a)*2.85); t.li.rotation.y=a; t.head={p:f.position,a}; };
+  const moveTrain=(t,dt)=>{ if(t.wait>0){ t.wait-=dt; return; } let nd=1e9, ns=-1; t.pt.stops.forEach((s,i)=>{ const k=(s-t.d)*t.s; if(k>.05&&k<nd){ nd=k; ns=i; } }); let pd=1e9; t.pt.stops.forEach(s=>{ const k=(t.d-s)*t.s; if(k>=-.05&&k<pd) pd=k; });
+    const v=Math.min(17,2.4+Math.min(nd,pd+.6)*2.6)*dt; if(ns<0){ t.s*=-1; t.wait=1.2; return; } if(v>=nd){ t.d=t.pt.stops[ns]; t.wait=.9; } else t.d+=v*t.s; };
+  trains.forEach(placeTrain);
+
+  /* ---- beams ---- */
+  const bg=new T.CylinderGeometry(1,1,1,20,1); bg.translate(0,.5,0); { const nn=bg.attributes.normal, a=[]; for(let i=0;i<nn.count;i++){ const s=nn.getY(i)>.5?1.12:.72+.34*Math.max(0,-nn.getX(i)*.8+nn.getZ(i)*.35); a.push(s,s,s); } bg.setAttribute('color',new T.Float32BufferAttribute(a,3)); }
+  const beamM=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false,fog:false}), nB=ST.length*CATS.length+EM.length, beams=new T.InstancedMesh(bg,beamM,nB); beams.frustumCulled=false; scene.add(beams);
+  const gg=new T.CylinderGeometry(1,1.25,1,20,1,true); gg.translate(0,.5,0); const glow=new T.InstancedMesh(gg,new T.MeshBasicMaterial({transparent:true,opacity:.16,depthWrite:false,toneMapped:false,fog:false}),ST.length); glow.frustumCulled=false; scene.add(glow);
+  const ring=new T.Mesh(new T.RingGeometry(.82,1,48),new T.MeshBasicMaterial({transparent:true,side:T.DoubleSide,depthWrite:false,toneMapped:false})); ring.rotation.x=-Math.PI/2; scene.add(ring);
+  const white=new T.Color(1,1,1); for(let i=0;i<nB;i++) beams.setColorAt(i,white); ST.forEach((s,i)=>glow.setColorAt(i,white));
+  const heat=t=>{ const A=[[0x5f,0xb8,0x46],[0xf2,0xb0,0x1e],[0xe2,0x3d,0x32]], q=t<.35?[A[0],A[1],t/.35]:[A[1],A[2],Math.min(1,(t-.35)/.65)]; return new T.Color(...[0,1,2].map(i=>(q[0][i]+(q[1][i]-q[0][i])*q[2])/255)).convertSRGBToLinear(); };
+  const putBeam=(m,i,x,y,z,r,h)=>{ dummy.position.set(x,y,z); dummy.rotation.set(0,0,0); dummy.scale.set(h>.02?r:0.0001,Math.max(h,.0001),h>.02?r:0.0001); dummy.updateMatrix(); m.setMatrixAt(i,dummy.matrix); };
+  // เป้าสำหรับชี้และกด
+  const hitG=[]; const hm=new T.MeshBasicMaterial({visible:false}); ST.forEach((s,i)=>{ const m=new T.Mesh(new T.CylinderGeometry(5.5,6.5,1,8),hm); m.userData={k:'st',o:s}; scene.add(m); hitG.push(m); }); EM.forEach(e=>{ const m=new T.Mesh(new T.BoxGeometry(15,1,9),hm); m.userData={k:'emu',o:e}; scene.add(m); hitG.push(m); });
+
+  /* ---- labels : ขนาดคงที่บนจอ ---- */
+  const LAB=[]; const lg=new T.Group(); scene.add(lg);
+  const drawLab=(l,text,st)=>{ const key=text+st; if(l.key===key) return; l.key=key; const s=2, fs=st==='name'?15:st==='tag'?13:11.5, c=document.createElement('canvas'), g=c.getContext('2d'), f=`600 ${fs*s}px "IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif`; g.font=f; const pad=st==='code'?5:9, w=Math.ceil(g.measureText(text).width/s)+pad*2, h=fs+(st==='code'?6:11); c.width=w*s; c.height=h*s; g.scale(s,s);
+    const r=st==='code'?4:h/2; g.beginPath(); g.moveTo(r,0); g.arcTo(w,0,w,h,r); g.arcTo(w,h,0,h,r); g.arcTo(0,h,0,0,r); g.arcTo(0,0,w,0,r); g.closePath(); g.fillStyle=st==='tag'?'#17351f':st==='hot'?'#c8372c':'rgba(255,255,255,.93)'; g.fill(); g.font=f.replace(fs*s,fs); g.textAlign='center'; g.textBaseline='middle'; g.fillStyle=st==='tag'||st==='hot'?'#fff':'#16261b'; g.fillText(text,w/2,h/2+.5);
+    const t=new T.CanvasTexture(c); t.minFilter=T.LinearFilter; t.generateMipmaps=false; t.encoding=T.sRGBEncoding; if(l.s.material.map) l.s.material.map.dispose(); l.s.material.map=t; l.s.material.needsUpdate=true; l.w=w; l.h=h; };
+  const mkLab=(text,st,pri,x,y,z,o)=>{ const s=new T.Sprite(new T.SpriteMaterial({transparent:true,depthTest:false,depthWrite:false,sizeAttenuation:false,toneMapped:false,fog:false})); s.center.set(.5,0); s.renderOrder=9; s.position.set(x,y,z); lg.add(s); const l=Object.assign({s,pri,w:1,h:1,on:true},o); drawLab(l,text,st); LAB.push(l); return l; };
+  ST.forEach(s=>{ s.lab=mkLab(s.st,'code',1,s.x,s.base,s.z,{}); });
+  EM.forEach(e=>{ e.lab=mkLab(String(e.emu),'code',0,e.x,4,e.z,{near:620}); });
+  mkLab('ลานจอดจำลอง EMU 98 ขบวน'.replace('98',EMUS.length),'name',8,dC.x,14,dC.z-dH/2-6,{}); mkLab('แม่น้ำเจ้าพระยา','name',4,cr.x+4,2,cr.z+62,{});
+  const pv=V(0,0,0); let labT=0;
+  const cull=()=>{ const w=W(), h=H(), k=2*Math.tan(FOV*Math.PI/360)/h, used=[]; ['.v3story','.v3tools','.v3card','.v3dock'].forEach(q=>{ const e=document.querySelector(q); if(!e||e.hidden||getComputedStyle(e).position!=='absolute') return; const a=e.getBoundingClientRect(), b=box.getBoundingClientRect(); used.push([a.left-b.left,a.top-b.top,a.right-b.left,a.bottom-b.top]); });
+    LAB.slice().sort((a,b)=>b.pri-a.pri).forEach(l=>{ l.s.scale.set(l.w*k,l.h*k,1); let ok=l.on&&(V3.labels||l.pri>=50); if(ok&&l.near) ok=cam.position.distanceTo(l.s.position)<l.near; if(ok){ pv.copy(l.s.position).project(cam); const x=(pv.x+1)/2*w, y=(1-pv.y)/2*h; const r=[x-l.w/2-2,y-l.h-1,x+l.w/2+2,y+1]; ok=pv.z<1&&r[2]>0&&r[0]<w&&r[3]>0&&r[1]<h&&!used.some(u=>r[0]<u[2]&&r[2]>u[0]&&r[1]<u[3]&&r[3]>u[1]); if(ok) used.push(r); } l.s.visible=ok; }); };
 
   /* ---- data ---- */
-  const setTag=(sp,text)=>{ if(sp.userData.t===text) return; sp.userData.t=text; const n=label(text,{size:30,color:'#fff',bg:'#1f7a3f',scale:.85}); sp.material.map.dispose(); sp.material.map=n.material.map; sp.material.needsUpdate=true; sp.scale.copy(n.scale); };
+  let dirty=true; const HS=125, HE=50;
   V3.update=function(){
-    const F=DATA.filter(r=>pass(r,{st:true,zone:true,line:true}));
-    const c=cnt(F.filter(r=>r.st),r=>r.st), rv=cnt(F.filter(r=>r.st&&r.zone.startsWith('ทางกลับรถ')),r=>r.st);
-    const mx=Math.max(1,...c.values()); const rank=[...c.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-    beacons.forEach(b=>{ const u=b.userData, v=c.get(u.st)||0; u.n=v; u.rv=rv.get(u.st)||0; u.th=v?2+Math.sqrt(v/mx)*80:.1;
-      const hx=heatHex(v/mx); b.material.color.setHex(hx); b.material.emissive.setHex(hx); u.glow.material.color.setHex(hx); b.visible=v>0;
-      const top=rank.indexOf(u.st); u.hot=top>=0&&top<3; u.ring.material.opacity=0; u.tag.visible=v>0&&(top>=0&&top<6||S.st===u.st); if(u.tag.visible) setTag(u.tag,`${u.st} ${v}`);
-      b.material.emissiveIntensity=S.st===u.st?1:.55; });
-    const G=DATA.filter(r=>pass(r,{emu:true})); const ce=cnt(G,r=>r.emu); const me=Math.max(1,...ce.values());
-    const er=[...ce.entries()].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>x[0]);
-    depotTrains.forEach(p=>{ const u=p.userData, v=ce.get(u.emu)||0; u.n=v; u.th=v?1+v/me*42:.1; const hx=heatHex(v/me);
-      p.material.color.setHex(hx); p.material.emissive.setHex(hx); p.visible=v>0; u.roof.color.setHex(v?hx:0xdfe3df);
-      const top=er.indexOf(u.emu); u.tag.visible=v>0&&(top>=0&&top<5||S.emu===u.emu); if(u.tag.visible) setTag(u.tag,`EMU ${u.emu} ${v}`);
-      p.material.emissiveIntensity=S.emu===u.emu?1:.55; });
-    V3.stats={c,rv,rank,ce,er,F,G}; renderStory();
+    const mo=V3.month, ok=(r,sk)=>mo?(r.m===mo&&pass(r,Object.assign({months:true,day:true},sk))):pass(r,sk);
+    const F=DATA.filter(r=>ok(r,{st:true,zone:true,line:true})), G=DATA.filter(r=>ok(r,{emu:true}));
+    const c=cnt(F.filter(r=>r.st),r=>r.st), rv=cnt(F.filter(r=>r.st&&r.zone.startsWith('ทางกลับรถ')),r=>r.st), ce=cnt(G,r=>r.emu);
+    let mx=Math.max(1,...c.values()), me=Math.max(1,...ce.values());
+    if(mo){ const A=DATA.filter(r=>pass(r,{months:true,day:true,st:true,zone:true,line:true})); mx=Math.max(1,...cnt(A.filter(r=>r.st),r=>r.m+r.st).values()); me=Math.max(1,...cnt(DATA.filter(r=>pass(r,{months:true,day:true,emu:true})),r=>r.m+'_'+r.emu).values()); }
+    const rank=[...c].sort((a,b)=>b[1]-a[1]).map(x=>x[0]), er=[...ce].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).map(x=>x[0]);
+    const cc=CATS.map((k,i)=>C(cssVar(k==='OTHER'?'--s9':`--s${i+1}`)||'#888')), sc=cnt(F.filter(r=>r.st),r=>r.st+'|'+r.cat);
+    ST.forEach((s,si)=>{ const v=c.get(s.st)||0, top=rank.indexOf(s.st), sel=S.st===s.st||V3.sel===s, Ht=v?3+Math.sqrt(v/mx)*HS:0, col=heat(v/mx); s.n=v; s.rv=rv.get(s.st)||0;
+      CATS.forEach((k,i)=>{ s.tgt[i]=V3.byCat?(v?Ht*(sc.get(s.st+'|'+k)||0)/v:0):(i?0:Ht); beams.setColorAt(si*CATS.length+i,V3.byCat?cc[i]:col); }); glow.setColorAt(si,V3.byCat?C('#ffffff'):col); s.col=col;
+      const nm=['CEN','N24','E23','S12','W1'].includes(s.st), big=v&&top>=0&&top<6; drawLab(s.lab,sel||(big&&top<3)?`${STNAME[s.st]||''} ${s.st}  ${fmt(v)} ครั้ง`:big?`${s.st}  ${fmt(v)}`:nm?`${STNAME[s.st]} ${s.st}`:s.st, v&&top===0?'hot':sel||big?'tag':nm?'name':'code'); s.lab.pri=sel?90:big?40-top:nm?20:1; });
+    s0=ST.find(s=>s.st===rank[0])||null; if(s0) ring.material.color.copy(s0.col);
+    EM.forEach((e,i)=>{ const v=ce.get(e.emu)||0, col=heat(v/me), top=er.indexOf(e.emu), sel=S.emu===e.emu||V3.sel===e; e.n=v; e.t=v?1+v/me*HE:0; beams.setColorAt(ST.length*CATS.length+i,col); depCars.setColorAt(i,v?C('#f4f5f1').lerp(col,.75):C('#f4f5f1')); const big=v&&top>=0&&top<5; drawLab(e.lab,sel||big?`EMU ${e.emu}  ${v}`:String(e.emu),v&&top===0?'hot':sel||big?'tag':'code'); e.lab.pri=sel?88:big?15-top:0; e.lab.near=sel?0:big?0:620; });
+    beams.instanceColor.needsUpdate=glow.instanceColor.needsUpdate=depCars.instanceColor.needsUpdate=true; dirty=true; labT=0;
+    V3.stats={c,rv,rank,ce,er,F,G}; renderStory(); if(V3.sel) card(V3.sel);
   };
+  let s0=null;
 
-  /* ---- tour ---- */
-  const v=(x,y,z)=>new THREE.Vector3(x,y,z);
-  const CH=[
-    {key:'all', name:'ภาพรวม', cam:v(360,390,340), tgt:v(15,0,-75)},
-    {key:'s12', name:'บางหว้า S12', cam:v(-150,90,190), tgt:PS.S12.clone()},
-    {key:'cen', name:'สยาม CEN', cam:v(70,70,70), tgt:v(0,10,4)},
-    {key:'ends', name:'ปลายสาย', cam:v(150,110,-260), tgt:v(40,0,-200)},
-    {key:'depot', name:'ลานจอด EMU', cam:v(DEP.x+132,135,DEP.z+175), tgt:v(DEP.x+132,6,DEP.z+52)},
-  ];
-  V3.CH=CH;
-  let fly=null;
-  function go(i,instant){ V3.ch=i; const c=CH[i]; const narrow=W()<640; const camPos=c.cam.clone().sub(c.tgt).multiplyScalar(narrow?1.45:1).add(c.tgt);
-    if(instant||RM){ cam.position.copy(camPos); ctl.target.copy(c.tgt); fly=null; } else fly={p0:cam.position.clone(),t0:ctl.target.clone(),p1:camPos,t1:c.tgt.clone(),k:0};
-    $('v3ch').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false')); renderStory(); }
-  V3.go=go;
-  function stopTour(){ if(V3.tour){ clearInterval(V3.tour); V3.tour=null; syncTour(); } }
-  V3.stopTour=stopTour;
-  V3.playTour=()=>{ if(V3.tour){ stopTour(); return; } go((V3.ch+1)%CH.length); V3.tour=setInterval(()=>go((V3.ch+1)%CH.length),7000); syncTour(); };
+  /* ---- info card ---- */
+  const cd=$('v3card');
+  function card(o){ V3.sel=o; if(!o){ cd.hidden=true; return; } const isE=o.emu!=null, R=(isE?V3.stats.G:V3.stats.F).filter(r=>isE?r.emu===o.emu:r.st===o.st), n=R.length; const by=[...cnt(R,r=>r.cat)].sort((a,b)=>b[1]-a[1]).slice(0,4), oth=[...cnt(isE?R.filter(r=>r.st):R,r=>isE?r.st:r.emu)].sort((a,b)=>b[1]-a[1]).slice(0,3), hv=R.filter(r=>r.out==='WITHDRAW'||r.out==='DETRAIN').length;
+    cd.innerHTML=`<button type="button" class="x" aria-label="ปิด">×</button><h3>${isE?'EMU '+o.emu:`${STNAME[o.st]||''} ${o.st}`}</h3><p><b>${fmt(n)}</b> ครั้ง ต้องออกจากบริการหรือ Detrain ${hv} ครั้ง${!isE&&o.rv?` ที่ทางกลับรถ ${fmt(o.rv)} ครั้ง`:''}</p>${n?`<div class="bars">${by.map(([k,v])=>`<div><span class="bt"><span>${esc(CATN[k])}</span><b>${v}</b></span><span class="bg"><i style="width:${v/by[0][1]*100}%;background:${CATC[k]}"></i></span></div>`).join('')}</div><p class="o">${isE?'เกิดบ่อยที่':'ขบวนที่เจอบ่อย'} ${oth.map(([k,v])=>`${isE?'':'EMU '}${k} (${v})`).join(', ')||'-'}</p>`:''}<button type="button" class="btn f">${(isE?S.emu===o.emu:S.st===o.st)?'เลิกกรอง':'กรองทั้งหน้าตามนี้'}</button>`; cd.hidden=false;
+    cd.querySelector('.x').onclick=()=>{ card(null); V3.update(); }; cd.querySelector('.f').onclick=()=>{ if(isE) S.emu=S.emu===o.emu?null:o.emu; else { S.st=S.st===o.st?'':o.st; S.zone=''; } render(); }; labT=0; }
+  const focus=o=>{ stopTour(); V3.setRide(false); const y=(o.base||4)+16, t=V(o.x,y,o.z), d=cam.position.clone().sub(ctl.target); d.y=Math.max(d.y,d.length()*.42); flyTo(t.clone().add(d.setLength(o.emu!=null?210:240)),t); card(o); V3.update(); };
+
+  /* ---- interaction ---- */
+  const ray=new T.Raycaster(), mv=new T.Vector2(), el=renderer.domElement; let dn=null;
+  const hit=e=>{ const r=el.getBoundingClientRect(); mv.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2); ray.setFromCamera(mv,cam); const h=ray.intersectObjects(hitG,false)[0]; return h&&h.object.userData; };
+  el.addEventListener('pointerdown',e=>{ dn=[e.clientX,e.clientY]; stopTour(); fly=null; });
+  el.addEventListener('pointerup',e=>{ if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6){ const u=hit(e); if(u){ hideTip(); focus(u.o); } } dn=null; });
+  let hvT=0; el.addEventListener('pointermove',e=>{ if(e.buttons||e.pointerType==='touch'){ hideTip(); return; } if(performance.now()-hvT<40) return; hvT=performance.now(); const u=hit(e); el.style.cursor=u?'pointer':'grab'; if(!u){ hideTip(); return; } const o=u.o; showTip(e,u.k==='st'?`<b>${STNAME[o.st]||''} ${o.st}</b><br>${fmt(o.n||0)} ครั้ง กดเพื่อดูรายละเอียด`:`<b>EMU ${o.emu}</b><br>${o.n||0} ครั้ง กดเพื่อดูรายละเอียด`); });
+  el.addEventListener('pointerleave',hideTip);
+  // ล้อเมาส์เลื่อนหน้าเว็บตามปกติ จะซูมเมื่อกดค้าง Ctrl หรืออยู่ในโหมดเต็มจอ
+  box.addEventListener('wheel',e=>{ if(!e.ctrlKey&&!document.querySelector('.v3wrap').classList.contains('is-full')&&$('pres').hidden) e.stopPropagation(); },{capture:true,passive:true});
+  V3.zoom=k=>{ stopTour(); const d=cam.position.clone().sub(ctl.target); flyTo(ctl.target.clone().add(d.setLength(Math.max(60,Math.min(2500,d.length()*k)))),ctl.target.clone(),.45); };
+
+  /* ---- camera ---- */
+  let fly=null; const flyTo=(p,t,s)=>{ if(RM){ cam.position.copy(p); ctl.target.copy(t); fly=null; } else fly={p0:cam.position.clone(),t0:ctl.target.clone(),p1:p,t1:t,k:0,s:s||2}; };
+  const pts8=[...Object.values(P),...Object.values(PS)].map(p=>V(p.x,30,p.z)); [-1,1].forEach(a=>[-1,1].forEach(b=>pts8.push(V(dC.x+a*dW/2,20,dC.z+b*dH/2)))); pts8.push(V(PS.S12.x,150,PS.S12.z));
+  // หาระยะและจุดเล็งที่เห็นทุกสถานีพอดีกรอบ เว้นที่ให้แผงด้านล่าง
+  const fit=()=>{ const asp=W()/H(), nar=W()<760, d=(nar?V(-.5,1.0,.5):V(-.6,.62,.5)).normalize(), t=mid.clone(), c2=new T.PerspectiveCamera(FOV,asp,2,9000); let D=1500; const top=nar?.78:.6, bot=nar?-.9:-.62;
+    for(let k=0;k<14;k++){ c2.position.copy(t).addScaledVector(d,D); c2.lookAt(t); c2.updateMatrixWorld(); let a=9,b=-9,e=9,f=-9; pts8.forEach(p=>{ const q=p.clone().project(c2); a=Math.min(a,q.x); b=Math.max(b,q.x); e=Math.min(e,q.y); f=Math.max(f,q.y); });
+      const hh=D*Math.tan(FOV*Math.PI/360), rt2=V(1,0,0).applyQuaternion(c2.quaternion), up=V(0,1,0).applyQuaternion(c2.quaternion); t.addScaledVector(rt2,((a+b)/2-(nar?0:.1))*hh*asp*.8).addScaledVector(up,((e+f)/2-(top+bot)/2)*hh*.8); t.addScaledVector(d,-t.y/d.y); D*=1+(Math.max((b-a)/1.68,(f-e)/(top-bot))-1)*.7; }
+    return [t.clone().addScaledVector(d,D),t]; };
+  const view=(p,dx,dy,dz,y)=>()=>{ const t=V(p.x,y||14,p.z), k=W()<640?1.35:1; return [t.clone().add(V(dx*k,dy*k,dz*k)),t]; };
+  V3.CH=[{key:'all',v:fit},{key:'s12',v:view(PS.S12,-255,170,255,78)},{key:'cen',v:view(P.CEN,-190,135,140,18)},{key:'n24',v:view(P.N24,-190,125,150,26)},{key:'e23',v:view(P.E23,-190,120,130,24)},{key:'depot',v:view(dC,-150,190,165,4)}];
+  function go(i,instant){ V3.ch=i; if(V3.sel) card(null); V3.setRide(false); const [p,t]=V3.CH[i].v(); if(instant){ cam.position.copy(p); ctl.target.copy(t); } else flyTo(p,t); $('v3ch').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false')); renderStory(); }
+  V3.go=go; function stopTour(){ if(V3.tour){ clearInterval(V3.tour); V3.tour=null; syncTour(); } } V3.stopTour=stopTour;
+  V3.playTour=()=>{ if(V3.tour){ stopTour(); return; } go((V3.ch+1)%V3.CH.length); V3.tour=setInterval(()=>{ if(V3.visible) go((V3.ch+1)%V3.CH.length); },8000); syncTour(); };
+  const rt=trains[2]; V3.setRide=on=>{ if(V3.ride===on) return; V3.ride=on; dirty=true; mRoof.forEach(m=>{ m.transparent=on; m.opacity=on?.28:1; m.depthWrite=!on; m.needsUpdate=true; }); $('v3ride').setAttribute('aria-pressed',on); ctl.enabled=!on; if(on){ stopTour(); fly=null; card(null); if(!V3.run) $('v3run').click(); } else { ctl.target.set(rt.head.p.x,14,rt.head.p.z); const d=cam.position.clone().sub(ctl.target); if(d.length()<150) flyTo(ctl.target.clone().add(V(-110,90,60)),ctl.target.clone(),1.2); } };
+
+  /* ---- light ---- */
+  V3.theme=()=>{ const n=V3.night, sky=C(n?'#14262b':'#dcebee'); scene.background=sky; scene.fog=new T.Fog(sky,900,2300); renderer.toneMappingExposure=n?.95:.92;
+    mGround.color.copy(C(n?'#4d6b59':'#a9c49a')); hemi.color.copy(C(n?'#6f93a8':'#ffffff')); hemi.groundColor.copy(C(n?'#2a4036':'#8ea184')); hemi.intensity=n?1.0:.62; sun.color.copy(C(n?'#9fc0e6':'#ffeccc')); sun.intensity=n?.75:1.75; sun.position.copy(mid).add(n?V(480,820,-420):V(-520,820,520));
+    bMats.forEach(m=>m.emissiveIntensity=n?.85:0); mS.emissiveIntensity=n?.55:0; mRoof.forEach((m,i)=>{ m.emissive.copy(C(i?'#0f7d45':'#6fb53a')); m.emissiveIntensity=n?.55:0; }); glow.material.opacity=n?.24:.15; renderer.shadowMap.needsUpdate=true; dirty=true; $('v3wrap').classList.toggle('night',n); };
 
   /* ---- loop ---- */
-  let last=performance.now(), tAcc=0;
-  function frame(now){ requestAnimationFrame(frame); if(!V3.visible) { last=now; return; }
-    const dt=Math.min(.05,(now-last)/1000); last=now; tAcc+=dt;
-    if(fly){ fly.k=Math.min(1,fly.k+dt/2.2); const e=fly.k<.5?4*fly.k**3:1-Math.pow(-2*fly.k+2,3)/2; cam.position.lerpVectors(fly.p0,fly.p1,e); ctl.target.lerpVectors(fly.t0,fly.t1,e); if(fly.k>=1) fly=null; }
-    const k2=RM?1:1-Math.pow(.003,dt);
-    beacons.forEach(b=>{ const u=b.userData; u.h+=(u.th-u.h)*k2; b.scale.y=u.h; b.position.y=u.base+u.h/2; if(u.tag.visible) u.tag.position.set(b.position.x,u.base+u.h+4,b.position.z);
-      if(u.hot && !RM){ const s=1+((tAcc*.6)%1)*1.6; u.ring.scale.set(s,s,s); u.ring.material.opacity=.55*(1-((tAcc*.6)%1)); } });
-    depotTrains.forEach(p=>{ const u=p.userData; u.h+=(u.th-u.h)*k2; p.scale.y=u.h; p.position.y=u.base+u.h/2; if(u.tag.visible) u.tag.position.set(p.position.x,u.base+u.h+3.5,p.position.z); });
-    if(V3.run && !RM) runners.forEach(r=>{ r.u+=dt*14/r.path.tot; placeRunner(r); });
-    labelsG.visible=V3.labels;
-    ctl.update(); renderer.render(scene,cam); }
-  runners.forEach(placeRunner);
-  go(0,true); requestAnimationFrame(frame);
-  V3.setShadows=on=>{ renderer.shadowMap.enabled=on; sun.castShadow=on; scene.traverse(o=>{ if(o.material){ (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true); } }); };
-  V3.theme=()=>{ const dark=getComputedStyle(document.documentElement).colorScheme==='dark' || document.documentElement.getAttribute('data-theme')==='dark';
-    const bg=new THREE.Color(dark?'#132019':'#e8f0ea'); scene.background=bg; scene.fog=new THREE.Fog(bg,520,1250);
-    mGround.color.set(dark?'#1b2a20':'#dfe8dc'); mRoad.color.set(dark?'#24342a':'#c7cfc6'); hemi.intensity=dark?.55:.8; sun.intensity=dark?.6:.85;
-    const br=cssVar('--brand'); if(br) mRoof.color.set(br); };
-  V3.theme();
-  new ResizeObserver(()=>{ renderer.setSize(W(),H()); cam.aspect=W()/H(); cam.updateProjectionMatrix(); }).observe(box);
-  new MutationObserver(()=>{ V3.theme(); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-accent','data-theme']});
-  V3.update();
+  let last=performance.now(), tA=0; const camA=V(0,0,0), tgA=V(0,0,0);
+  function frame(now){ requestAnimationFrame(frame); if(!V3.visible||document.hidden){ last=now; return; } const dt=Math.min(.05,(now-last)/1000); last=now; tA+=dt;
+    if(fly){ fly.k=Math.min(1,fly.k+dt/fly.s); const k=fly.k, e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; cam.position.lerpVectors(fly.p0,fly.p1,e); ctl.target.lerpVectors(fly.t0,fly.t1,e); if(k>=1) fly=null; }
+    if(V3.run&&!RM||V3.ride) trains.forEach(t=>{ moveTrain(t,dt); placeTrain(t); });
+    if(V3.ride){ const h=rt.head; camA.set(h.p.x-Math.sin(h.a)*52+Math.cos(h.a)*17,h.p.y+21,h.p.z-Math.cos(h.a)*52-Math.sin(h.a)*17); tgA.set(h.p.x+Math.sin(h.a)*18,h.p.y+3,h.p.z+Math.cos(h.a)*18); const q=1-Math.pow(.12,dt); cam.position.lerp(camA,q); ctl.target.lerp(tgA,q); cam.lookAt(ctl.target); } else ctl.update();
+    if(dirty){ const k=RM?1:1-Math.pow(.004,dt); let mv2=false; ST.forEach((s,si)=>{ let y=s.base; CATS.forEach((c,i)=>{ const d=s.tgt[i]-s.segs[i]; if(Math.abs(d)>.03){ s.segs[i]+=d*k; mv2=true; } else s.segs[i]=s.tgt[i]; putBeam(beams,si*CATS.length+i,s.x,y,s.z,V3.ride?.8:2.4,s.segs[i]); y+=s.segs[i]; }); s.h=y-s.base; putBeam(glow,si,s.x,s.base,s.z,V3.ride?1.3:4.4,s.h); s.lab.s.position.y=y+1.5; const m=hitG[si]; m.position.set(s.x,(y+2)/2,s.z); m.scale.y=y+2; m.updateMatrixWorld(); });
+      EM.forEach((e,i)=>{ const d=e.t-e.h; if(Math.abs(d)>.03){ e.h+=d*k; mv2=true; } else e.h=e.t; putBeam(beams,ST.length*CATS.length+i,e.x,3.8,e.z,1.3,e.h); e.lab.s.position.y=4.5+e.h; const m=hitG[ST.length+i], hh=4+e.h; m.position.set(e.x,hh/2,e.z); m.scale.y=hh; m.updateMatrixWorld(); });
+      beams.instanceMatrix.needsUpdate=glow.instanceMatrix.needsUpdate=true; dirty=mv2; }
+    if(s0&&s0.n&&!RM){ const q=(tA*.5)%1; ring.visible=true; ring.position.set(s0.x,s0.base-.2,s0.z); ring.scale.setScalar(7+q*22); ring.material.opacity=.7*(1-q); } else ring.visible=false;
+    if(now-labT>110){ labT=now; cam.updateMatrixWorld(); cull(); }
+    { const d=cam.position.distanceTo(ctl.target); scene.fog.near=d*1.15+150; scene.fog.far=d*3+900; const nr=Math.max(2,d*.12); if(Math.abs(nr-cam.near)>nr*.08){ cam.near=nr; cam.updateProjectionMatrix(); } }
+    renderer.render(scene,cam); }
+  V3.dbg={renderer,ST,EM,cam};
+  V3.night=getComputedStyle(document.documentElement).colorScheme.includes('dark'); $('v3night').setAttribute('aria-pressed',V3.night);
+  V3.inited=true; V3.theme(); V3.update(); go(0,true); requestAnimationFrame(frame);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ LAB.forEach(l=>{ const k=l.key; l.key=''; const st=['name','tag','code','hot'].find(x=>k.endsWith(x)); drawLab(l,k.slice(0,-st.length),st); }); });
+  new ResizeObserver(()=>{ if(!box.clientWidth) return; const a=cam.aspect; renderer.setSize(W(),H()); cam.aspect=W()/H(); cam.updateProjectionMatrix(); if(V3.ch===0&&!V3.sel&&!V3.ride&&Math.abs(a-cam.aspect)>.05) go(0,true); labT=0; }).observe(box);
+  new MutationObserver(()=>{ const d=getComputedStyle(document.documentElement).colorScheme.includes('dark'); if(d!==V3.night) $('v3night').click(); V3.update(); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-accent','data-theme']});
 }
-function syncTour(){ const b=$('v3tour'); if(b){ b.setAttribute('aria-pressed',!!V3.tour); b.textContent=V3.tour?'หยุดทัวร์':'เล่นทัวร์อัตโนมัติ'; } }
+function syncTour(){ const b=$('v3tour'); if(b){ b.setAttribute('aria-pressed',!!V3.tour); b.textContent=V3.tour?'หยุดทัวร์':'ทัวร์อัตโนมัติ'; } }
 function renderStory(){
-  if(!V3.inited||!V3.stats) return; const {c,rv,rank,ce,er,F}=V3.stats; const key=V3.CH[V3.ch].key; let h='', p='';
-  const lineCnt=l=>F.filter(r=>r.line===l).length;
-  if(key==='all'){ h='ภาพรวมทั้งสาย'; p=`ช่วงที่เลือกมีเหตุที่ระบุสถานีได้ ${fmt([...c.values()].reduce((a,b)=>a+b,0))} ครั้ง สายสุขุมวิท ${fmt(lineCnt('SUK'))} ครั้ง สายสีลม ${fmt(lineCnt('SIL'))} ครั้ง ลำแสงยิ่งสูงและยิ่งแดงคือสถานีที่เกิดเหตุบ่อย ${rank[0]?`สูงที่สุดคือ ${rank[0]} ${c.get(rank[0])} ครั้ง`:''}`; }
-  else if(key==='s12'){ const n=c.get('S12')||0, atb=F.filter(r=>r.st==='S12'&&r.cat==='ATB').length; const te=[...cnt(F.filter(r=>r.st==='S12'),r=>r.emu)].sort((a,b)=>b[1]-a[1])[0];
-    h='บางหว้า S12 จุดร้อนอันดับหนึ่ง'; p=`เกิดเหตุ ${fmt(n)} ครั้ง ในนี้เป็น Shutdown itself ขณะทำ ATB (กลับหัวขบวนอัตโนมัติ) ${fmt(atb)} ครั้ง เกิดที่ทางกลับรถ RVT ${fmt(rv.get('S12')||0)} ครั้ง${te?` ขบวนที่เจอบ่อยสุดที่นี่คือ EMU ${te[0]} ${te[1]} ครั้ง`:''}`; }
-  else if(key==='cen'){ const R=F.filter(r=>r.st==='CEN'); const tc=[...cnt(R,r=>r.cat)].sort((a,b)=>b[1]-a[1])[0];
-    h='สยาม CEN จุดเปลี่ยนสาย'; p=`สถานีเดียวที่สองสายมาเจอกัน เกิดเหตุ ${fmt(R.length)} ครั้ง${tc?` ส่วนใหญ่เป็น ${CATN[tc[0]]} ${tc[1]} ครั้ง`:''}`; }
-  else if(key==='ends'){ h='ปลายสายสุขุมวิท'; p=`คูคต N24 เกิดเหตุ ${fmt(c.get('N24')||0)} ครั้ง (ทางกลับรถ ${fmt(rv.get('N24')||0)}) ส่วนเคหะฯ E23 ${fmt(c.get('E23')||0)} ครั้ง (ทางกลับรถ ${fmt(rv.get('E23')||0)}) สถานีปลายสายมีการกลับหัวขบวนบ่อย เลยมีเหตุตอนทำ ATB ปนอยู่ด้วย`; }
-  else { h='ลานจอด EMU 98 ขบวน'; p=`รถทุกขบวนจอดเรียงกันตามเลข ลำแสงบนหลังคาสูงตามจำนวนครั้งที่เสีย ${er.slice(0,3).map(e=>`EMU ${e} ${ce.get(e)} ครั้ง`).join(', ')} คือ 3 อันดับแรก กดที่ขบวนเพื่อดูประวัติ`; }
-  $('v3h').textContent=h; $('v3p').textContent=p; $('v3n').textContent=`${V3.ch+1} / ${V3.CH.length}`;
+  if(!V3.inited||!V3.stats||!V3.CH) return; const {c,rv,rank,ce,er,F}=V3.stats, key=V3.CH[V3.ch].key; let h='', p=''; const g=k=>c.get(k)||0;
+  const lineCnt=l=>F.filter(r=>r.line===l).length, sys=st=>{ const a=[...cnt(F.filter(r=>r.st===st),r=>r.cat)].sort((x,y)=>y[1]-x[1])[0]; return a?` ส่วนใหญ่เป็น ${CATN[a[0]]} ${fmt(a[1])} ครั้ง`:''; };
+  if(key==='all'){ const t=[...c.values()].reduce((a,b)=>a+b,0); h=rank[0]?`${STNAME[rank[0]]||''} ${rank[0]} เกิดเหตุมากที่สุด`:'ไม่มีเหตุตามตัวกรอง'; p=rank[0]?`${fmt(g(rank[0]))} จาก ${fmt(t)} ครั้งที่ระบุสถานี (${pf(pct(g(rank[0]),t))}%) สายสุขุมวิท ${fmt(lineCnt('SUK'))} ครั้ง สายสีลม ${fmt(lineCnt('SIL'))} ครั้ง`:''; }
+  else if(key==='s12'){ const n=g('S12'), atb=F.filter(r=>r.st==='S12'&&r.cat==='ATB').length, te=[...cnt(F.filter(r=>r.st==='S12'),r=>r.emu)].sort((a,b)=>b[1]-a[1])[0]; h=`บางหว้า S12 เกิด ${fmt(n)} ครั้ง`; p=n?`เป็น Shutdown ขณะ ATB (กลับหัวขบวนอัตโนมัติ) ${fmt(atb)} ครั้ง เกิดที่ทางกลับรถ RVT ${fmt(rv.get('S12')||0)} ครั้ง${te?` ขบวนที่เจอบ่อยสุดคือ EMU ${te[0]} ${te[1]} ครั้ง`:''}`:'ไม่มีเหตุตามตัวกรอง'; }
+  else if(key==='cen'){ h=`สยาม CEN เกิด ${fmt(g('CEN'))} ครั้ง`; p=`จุดเปลี่ยนสายของสายสุขุมวิทกับสายสีลม${sys('CEN')}`; }
+  else if(key==='n24'||key==='e23'){ const s=key==='n24'?'N24':'E23'; h=`${STNAME[s]} ${s} เกิด ${fmt(g(s))} ครั้ง`; p=`ปลายสายสุขุมวิท${key==='n24'?'ฝั่งเหนือ':'ฝั่งใต้'} เกิดที่ทางกลับรถ ${fmt(rv.get(s)||0)} ครั้ง${sys(s)}`; }
+  else { h=er[0]?`EMU ${er[0]} เสียมากที่สุด`:'ลานจอด EMU'; p=`${er.slice(0,3).map(e=>`EMU ${e} ${ce.get(e)} ครั้ง`).join(', ')||'ไม่มีเหตุตามตัวกรอง'} ลานนี้เป็นภาพจำลอง เรียงตามเลขขบวน ไม่ใช่ตำแหน่งจอดจริง`; }
+  $('v3h').textContent=h; $('v3p').textContent=p; $('v3n').textContent=V3.month?`เดือน${MTH[V3.month]}`:S.months.size?[...S.months].sort((a,b)=>a-b).map(m=>MS[m]).join(', '):`รวม ${MONTHS.length} เดือน`;
 }
 (function(){
-  $('v3ch').innerHTML=['ภาพรวม','บางหว้า S12','สยาม CEN','ปลายสาย','ลานจอด EMU'].map((n,i)=>`<button type="button" data-i="${i}" aria-current="${i===0?'step':'false'}"><b>${i+1}</b><span>${n}</span></button>`).join('');
+  $('v3ch').innerHTML=V3CH.map((n,i)=>`<button type="button" data-i="${i}" aria-current="${i===0?'step':'false'}">${n}</button>`).join('');
   $('v3ch').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||!V3.inited) return; V3.stopTour(); V3.go(+b.dataset.i); });
-  $('v3prev').onclick=()=>{ if(V3.inited){ V3.stopTour(); V3.go((V3.ch+V3.CH.length-1)%V3.CH.length); } };
-  $('v3next').onclick=()=>{ if(V3.inited){ V3.stopTour(); V3.go((V3.ch+1)%V3.CH.length); } };
   $('v3tour').onclick=()=>{ if(V3.inited) V3.playTour(); };
   const tg=(id,k,cb)=>{ const b=$(id); b.setAttribute('aria-pressed',V3[k]); b.onclick=()=>{ V3[k]=!V3[k]; b.setAttribute('aria-pressed',V3[k]); if(cb&&V3.inited) cb(V3[k]); }; };
-  const wrap=document.querySelector('.v3wrap'), fb=$('v3full');
-  const setFull=on=>{ wrap.classList.toggle('is-full',on); document.body.classList.toggle('v3lock',on); fb.setAttribute('aria-pressed',on); fb.textContent=on?'ออกจากเต็มจอ':'เต็มจอ'; };
-  fb.onclick=()=>{ const on=!wrap.classList.contains('is-full');
-    if(on){ setFull(true); try{ const r=wrap.requestFullscreen&&wrap.requestFullscreen(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} }
-    else { setFull(false); try{ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){} } };
-  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement && wrap.classList.contains('is-full')) setFull(false); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && wrap.classList.contains('is-full')) setFull(false); });
-  tg('v3lab','labels'); tg('v3run','run'); tg('v3sh','shadows',on=>V3.setShadows(on));
+  const leg=()=>{ $('v3leg').innerHTML=V3.byCat?CATS.map(k=>`<span><i style="background:${CATC[k]}"></i>${esc(CATN[k])}</span>`).join(''):'<span>น้อย <i class="bar"></i> มาก</span><span>แท่งสูงคือเกิดบ่อย ความสูงย่อส่วนไว้ให้เห็นสถานีเล็กด้วย ดูจำนวนจริงจากป้าย</span>'; };
+  const wrap=$('v3wrap'), fb=$('v3full');
+  const setFull=on=>{ wrap.classList.toggle('is-full',on); document.body.classList.toggle('v3lock',on||!$('pres').hidden); fb.setAttribute('aria-pressed',on); fb.textContent=on?'ออกจากเต็มจอ':'เต็มจอ'; };
+  fb.onclick=()=>{ const on=!wrap.classList.contains('is-full'); setFull(on); try{ if(on){ const r=wrap.requestFullscreen&&wrap.requestFullscreen(); if(r&&r.catch) r.catch(()=>{}); } else if(document.fullscreenElement===wrap) document.exitFullscreen().catch(()=>{}); }catch(e){} };
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&wrap.classList.contains('is-full')) setFull(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&wrap.classList.contains('is-full')) setFull(false); });
+  tg('v3lab','labels'); tg('v3run','run'); tg('v3night','night',()=>V3.theme()); tg('v3cat','byCat',()=>{ leg(); V3.update(); }); leg();
+  $('v3ride').onclick=()=>{ if(V3.inited) V3.setRide(!V3.ride); }; $('v3in').onclick=()=>V3.inited&&V3.zoom(.7); $('v3out').onclick=()=>V3.inited&&V3.zoom(1.4);
+  /* เล่นย้อนรายเดือน */
+  const rg=$('v3m'), pl=$('v3play'), lb=$('v3ml'); rg.max=MONTHS.length;
+  const setM=i=>{ rg.value=i; V3.month=i?MONTHS[i-1]:null; lb.textContent=i?`${MS[V3.month]} ${String(YEAR+543).slice(2)}`:'ทั้งช่วง'; rg.setAttribute('aria-valuetext',lb.textContent); if(V3.inited) V3.update(); };
+  const stop=()=>{ clearInterval(V3.play); V3.play=null; pl.textContent='เล่นรายเดือน'; pl.setAttribute('aria-pressed',false); };
+  rg.oninput=()=>{ stop(); setM(+rg.value); };
+  pl.onclick=()=>{ if(!V3.inited) return; if(V3.play){ stop(); return; } setM(+rg.value>=MONTHS.length||!+rg.value?1:+rg.value); pl.textContent='หยุด'; pl.setAttribute('aria-pressed',true); V3.play=setInterval(()=>{ if(!V3.visible) return; if(+rg.value>=MONTHS.length){ stop(); setM(0); } else setM(+rg.value+1); },1900); };
   syncTour();
-  const io=new IntersectionObserver(es=>es.forEach(en=>{ V3.visible=en.isIntersecting; if(en.isIntersecting&&!V3.inited&&!V3.failed){ init3D(); if(!V3.inited) V3.failed=true; } }),{rootMargin:'200px'});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{ V3.visible=en.isIntersecting; if(en.isIntersecting&&!V3.inited&&!V3.failed){ try{ init3D(); }catch(e){ console.error(e); V3.inited=false; $('v3').innerHTML='<div class="v3-off">เปิดฉาก 3 มิติไม่สำเร็จ ส่วนอื่นของหน้ายังใช้ได้ตามปกติ</div>'; } if(!V3.inited) V3.failed=true; } }),{rootMargin:'200px'});
   io.observe($('v3'));
 })();
 
@@ -1641,8 +1793,11 @@ function renderStory(){
     {t:'ตัวเลขหลัก', s:'เทียบเดือนล่าสุดกับเดือนก่อน', el:'sec-kpi'},
     {t:'สถานะหลังเกิดเหตุและระบบที่เสีย', s:'กดการ์ดเพื่อเจาะดูได้ระหว่างนำเสนอ', el:'sec-status'},
     {t:'วิเคราะห์เหตุขัดข้อง', s:'แนวโน้มรายเดือนและสัดส่วนตามระบบ', el:'sec-ana'},
-    {t:'เมืองจำลอง 3 มิติ', s:'ลำแสงสูงและแดงคือสถานีที่เกิดเหตุบ่อย', el:'sec-3d'},
+    {t:'เมืองจำลอง 3 มิติ', s:'แท่งสูงและแดงคือสถานีที่เกิดเหตุบ่อย', el:'sec-3d'},
     {t:'จุดเกิดเหตุบนเส้นทาง', s:'แผนผังสถานีทั้งสองสาย', el:'sec-route'},
+    {t:'เสียซ้ำอาการเดิม', s:'ขบวนที่แก้แล้วกลับมาเสียระบบเดิม', el:'sec-repeat'},
+    {t:'แก้แบบไหนแล้วหาย', s:'นับจากผลที่บันทึกไว้ท้ายวิธีแก้', el:'sec-fix'},
+    {t:'เทียบสองเดือน', s:'อะไรดีขึ้น อะไรแย่ลง', el:'sec-cmp'},
     {t:'ขบวนไหนเสียระบบไหน', s:'เรียงจากขบวนที่เสียมากสุด', el:'sec-cross'},
     {t:'สิ่งที่ควรรู้', s:'สรุปอัตโนมัติจากข้อมูล', el:'card-ins'},
     {t:'ขบวนที่ควรจับตา', s:'30 วันล่าสุดของข้อมูล', el:'card-watch'},
@@ -1693,6 +1848,174 @@ function renderStory(){
   const _render=render; window.__presRefresh=()=>{ if(!pres.hidden && !SL[cur].el) show(cur); };
 })();
 
+/* ================= v4: deep analysis ================= */
+const TOP = (()=>{ try{ return window.self===window.top; }catch(e){ return false; } })();
+const go = id => $(id).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),2200); }
+async function copyText(t, msg){
+  try{ await navigator.clipboard.writeText(t); toast(msg); return; }catch(e){}
+  const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select();
+  let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} a.remove(); toast(ok?msg:'เบราว์เซอร์นี้ไม่ให้คัดลอก');
+}
+function segOn(id, f){ $(id).addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); f(b.dataset.v); }); }
+
+/* ---- time line ---- */
+const T0=Date.UTC(YEAR,MONTHS[0]-1,1)/864e5, T1=Date.UTC(YEAR,lastM,0)/864e5;
+const tlx = d => ((d-T0)/Math.max(1,T1-T0)*100).toFixed(2);
+(function(){ const last=new Map(); DATA.slice().sort((a,b)=>a.sk-b.sk).forEach(r=>{ const k=r.emu+'|'+r.cat; const p=last.get(k); r.gap = p==null?null:r.dn-p; last.set(k,r.dn); }); })();
+const gapTxt = g => g===0?'วันเดียวกัน':`ห่างครั้งก่อน ${g} วัน`;
+function tlDots(R,k,N){ return `<span class="tl" style="--c:${CATC[k]}">${R.map(r=>`<i class="${r.gap!=null&&r.gap<=N?'r':''}" style="left:${tlx(r.dn)}%" data-tip="<b>${r.date}</b> ${r.t||''}<br>${esc(esc(r.fault))}${r.gap!=null?'<br>'+gapTxt(r.gap):''}"></i>`).join('')}</span>`; }
+function tlRow(R,k,N){ return `<div class="tlb"><span><span class="cat-dot" style="background:${CATC[k]}"></span>${esc(CATN[k])}</span>${tlDots(R,k,N)}</div>`; }
+function tlAxis(){ return `<div class="tlax">${MONTHS.map(m=>`<span style="left:${tlx(Date.UTC(YEAR,m-1,1)/864e5)}%">${MS[m]}</span>`).join('')}</div>`; }
+
+/* ---- repeat faults ---- */
+let REPN=30, REPATB=false;
+const isRep = r => r.gap!=null && r.gap<=REPN;
+function renderRepeat(F){
+  const R=F.filter(r=>REPATB||r.cat!=='ATB'), n=R.length, k=R.filter(isRep).length;
+  $('repLead').innerHTML = n ? `${fmt(k)} จาก ${fmt(n)} ครั้ง (${pf(pct(k,n))}%) เป็นขบวนเดิมที่เพิ่งเสียระบบเดิมมาไม่เกิน ${REPN} วัน<small>${REPATB?'รวม':'ไม่รวม'} Shutdown ขณะ ATB${REPATB?' ซึ่งเกิดกระจุกอยู่ที่ทางกลับรถ จึงดันตัวเลขให้สูงขึ้น':' เพราะเหตุนี้กระจุกอยู่ที่ทางกลับรถ ไม่ได้บอกว่าขบวนซ่อมไม่หายเสมอไป'}</small>` : 'ไม่มีรายการตามตัวกรอง';
+  const g=new Map(); R.forEach(r=>{ const q=r.emu+'|'+r.cat; if(!g.has(q)) g.set(q,[]); g.get(q).push(r); });
+  const top=[...g.values()].map(a=>({a,e:a[0].emu,c:a[0].cat,k:a.filter(isRep).length})).filter(o=>o.k).sort((x,y)=>y.k-x.k||y.a.length-x.a.length||x.e-y.e).slice(0,10);
+  $('repRows').innerHTML = top.map(o=>`<button type="button" class="tlr" data-e="${o.e}" data-c="${o.c}" aria-label="EMU ${o.e} ${esc(CATN[o.c])} เสียซ้ำ ${o.k} ครั้ง"><span class="e">EMU ${o.e}</span><span class="s">${esc(CATN[o.c])}</span>${tlDots(o.a,o.c,REPN)}<span class="n">ซ้ำ ${o.k}</span></button>`).join('') + (top.length?`<div class="tlaxw">${tlAxis()}</div>`:'') + (top.length?'':'<div class="empty-note">ไม่พบการเสียซ้ำตามตัวกรอง</div>');
+  $('repRows').querySelectorAll('.tlr').forEach(b=>b.onclick=()=>{ S.emu=+b.dataset.e; S.cat=b.dataset.c; render(); go('sec-table'); });
+  bindTips($('repRows'));
+  const cs=CATS.map(c=>{ const a=R.filter(r=>r.cat===c); return {c,n:a.length,k:a.filter(isRep).length}; }).filter(o=>o.n>=5).sort((a,b)=>b.k/b.n-a.k/a.n);
+  $('repCats').innerHTML = `<div class="bars">${cs.map(o=>`<div><span class="bt"><span>${esc(CATN[o.c])}</span><b>${pf(pct(o.k,o.n))}% <span class="q">${o.k}/${o.n}</span></b></span><span class="bg"><i style="width:${pct(o.k,o.n)}%;background:${CATC[o.c]}"></i></span></div>`).join('')||'<div class="empty-note">ข้อมูลน้อยเกินไป</div>'}</div>`;
+  const nb=$('nb-sec-repeat'); if(nb) nb.textContent=n?Math.round(pct(k,n))+'%':'';
+}
+segOn('repN',v=>{ REPN=+v; renderRepeat(DATA.filter(r=>pass(r))); });
+segOn('repAtb',v=>{ REPATB=v==='1'; renderRepeat(DATA.filter(r=>pass(r))); });
+
+/* ---- what fixes work ---- */
+const FIXRX=/([^>]*?)(?:\s*>)+\s*((?:ยัง)?\s*(?:not|no)\s*clear|ไม่\s*clear|(?:แต่)?(?:ยัง)?ไม่(?:หาย|ดัง|เปิด|ติด|เคลื่อนที่|สามารถ|ได้)|แต่ยังใช้งานไม่ได้|ใช้งานไม่ได้|ประตูไม่เปิด|เปิด(?:ประตู)?ไม่ได้|(?:fault\s*)?clear|หาย|ประตูเปิด|ใช้งานได้|ใช้ได้|ระบบประกาศ(?:ดัง|ใช้งานได้)|ขบวนรถเคลื่อนที่ได้)/gi;
+const METHODS=[
+  ['Full shutdown','ปิดระบบทั้งขบวนแล้วเปิดใหม่',/full\s*shu\w*\s*d/i],
+  ['Master reset','รีเซ็ตระบบหลัก',/master\s*reset/i],
+  ['Master Key Select On','เลือก Master Key เป็น On',/m[ae]ste?r\s*key|\bmk\b/i],
+  ['Reset ATC Main Fuse','รีเซ็ตฟิวส์หลักของ ATC',/atc\s*main/i],
+  ['Reset ATC Power Supply','รีเซ็ตไฟเลี้ยง ATC',/atc\s*power/i],
+  ['Reset BT MCB','รีเซ็ตเบรกเกอร์ BT',/\bbt\b/i],
+  ['Reset ATC MCB / System','รีเซ็ตเบรกเกอร์หรือระบบ ATC',/atc/i],
+  ['Reset ACSU','รวม Reset Breaker / MCB ของ ACSU',/a[cu]{1,2}su?\b|acus|pacu|pacsu/i],
+  ['Reset PIS / PA','รีเซ็ตระบบประกาศและป้าย',/\bpis\b|\bpa\b|pass\s*inf/i],
+  ['Reset ระบบปรับอากาศ','รีเซ็ตเบรกเกอร์แอร์',/air\s*con/i],
+  ['Reset ประตู','รีเซ็ตหรือเปิดปิดประตูใหม่',/ประตู/i],
+];
+DATA.forEach(r=>{ r.tries=[]; const f=r.fix||''; if(f.indexOf('>')<0) return;
+  for(const m of f.matchAll(FIXRX)){ const seg=(m[1].split(/[\/\n,]/).pop().trim()||m[1]).replace(/^\s*ไม่หาย/,''); const h=METHODS.findIndex(x=>x[2].test(seg)); if(h>=0) r.tries.push([h,!/not|no\s*clear|ไม่/i.test(m[2])]); } });
+let FIXCAT=(()=>{ const c=cnt(DATA.filter(r=>r.tries.length),r=>r.cat); return ([...c].sort((a,b)=>b[1]-a[1])[0]||[''])[0]; })();
+function fixStat(R){ const g=METHODS.map(()=>[0,0]); R.forEach(r=>r.tries.forEach(([h,ok])=>{ g[h][0]++; if(ok) g[h][1]++; })); return g.map((x,i)=>({i,n:x[0],k:x[1]})).filter(o=>o.n); }
+function renderFix(F){
+  const cn=c=>F.filter(r=>r.cat===c&&r.tries.length).length; const cs=CATS.filter(c=>cn(c));
+  if(S.cat) FIXCAT=S.cat; if(FIXCAT && !cs.includes(FIXCAT)) FIXCAT='';
+  $('fixCat').innerHTML='<option value="">ทุกระบบ</option>'+cs.map(c=>`<option value="${c}">${esc(CATN[c])}</option>`).join(''); $('fixCat').value=FIXCAT;
+  const R=F.filter(r=>!FIXCAT||r.cat===FIXCAT), st=fixStat(R).sort((a,b)=>(b.n>=10)-(a.n>=10)||b.k/b.n-a.k/a.n||b.n-a.n);
+  const best=st.find(o=>o.n>=10), tot=st.reduce((a,o)=>a+o.n,0);
+  const often=st.slice().sort((a,b)=>b.n-a.n)[0];
+  $('fixLead').innerHTML = best && !FIXCAT && cs.length>1 ? `รวมทุกระบบ จดผลไว้ ${fmt(tot)} ครั้ง หาย ${fmt(st.reduce((a,o)=>a+o.k,0))} ครั้ง<small>แต่ละวิธีใช้กับคนละระบบ เลือกระบบก่อนถ้าจะเทียบว่าวิธีไหนได้ผลกว่ากัน</small>` : best ? `${esc(CATN[FIXCAT||cs[0]])}: ` + `${METHODS[best.i][0]} ได้ผลบ่อยที่สุด บันทึกว่าหาย ${best.k} จาก ${best.n} ครั้ง<small>${often&&often.i!==best.i?`ส่วนวิธีที่ใช้บ่อยที่สุดคือ ${METHODS[often.i][0]} หาย ${often.k} จาก ${often.n} ครั้ง`:'และเป็นวิธีที่ใช้บ่อยที่สุดด้วย'}</small>` : (tot?'ข้อมูลยังน้อยเกินกว่าจะบอกว่าวิธีไหนได้ผลกว่ากัน':'ไม่มีรายการที่บันทึกผลของวิธีแก้ไว้');
+  $('fixRows').innerHTML = st.map(o=>{ const p=pct(o.k,o.n), M=METHODS[o.i]; return `<div class="fixr${o.n<10?' few':''}"><div class="m"><b>${M[0]}</b><small>${M[1]}</small></div><div class="b" role="img" aria-label="หาย ${o.k} ไม่หาย ${o.n-o.k}">${o.k?`<span class="y" style="width:${p}%"></span>`:''}<span class="x"></span></div><div class="p">${Math.round(p)}%<small>${o.k} จาก ${o.n} ครั้ง${o.n<10?' (ข้อมูลน้อย)':''}</small></div></div>`; }).join('');
+  $('fixNote').textContent = `นับเฉพาะรายการที่จดผลต่อท้ายวิธีแก้ไว้ เช่น "Reset PIS > not clear" รวม ${fmt(tot)} ครั้ง จาก ${fmt(R.filter(r=>r.tries.length).length)} รายการ วิธีที่ใช้เป็นลำดับหลังมักเจอเคสที่ยากกว่า ตัวเลขนี้ใช้ดูประกอบ ไม่ได้แทนขั้นตอนตามคู่มือ`;
+}
+$('fixCat').onchange=e=>{ FIXCAT=e.target.value; const sc=S.cat; S.cat=''; const F=DATA.filter(r=>pass(r)); S.cat=sc; if(sc){ S.cat=FIXCAT; render(); } else renderFix(F); };
+
+/* ---- compare two months ---- */
+let CA=prevOf(lastM)||lastM, CB=lastM;
+const dimOf=m=>new Date(YEAR,m,0).getDate();
+const dif=(d,u)=>`<span class="dif ${d>0?'up':d<0?'dn':'eq'}">${d>0?'+'+d:d}${u||''}</span>`;
+function renderCmp(){
+  const M=DATA.filter(r=>pass(r,{months:true,day:true})), A=M.filter(r=>r.m===CA), B=M.filter(r=>r.m===CB);
+  $('cmpA').value=CA; $('cmpB').value=CB;
+  const d=B.length-A.length, ra=A.length/dimOf(CA), rb=B.length/dimOf(CB);
+  const hv=a=>a.filter(r=>r.out==='WITHDRAW'||r.out==='DETRAIN').length;
+  $('cmpLead').innerHTML = CA===CB ? 'เลือกเดือนให้ต่างกันก่อน' : `${MTH[CB]}${d>0?`เสียมากกว่า${MTH[CA]} ${d} ครั้ง`:d<0?`เสียน้อยกว่า${MTH[CA]} ${-d} ครั้ง`:`เสียเท่ากับ${MTH[CA]}`}${A.length&&d?` (${pf(Math.abs(d)/A.length*100)}%)`:''}<small>${A.length} เป็น ${B.length} ครั้ง เฉลี่ยต่อวัน ${pf(ra)} เป็น ${pf(rb)} ครั้ง และต้องออกจากบริการหรือ Detrain ${hv(A)} เป็น ${hv(B)} ครั้ง</small>`;
+  $('cmpKey').innerHTML=`<span class="cat-dot" style="background:var(--q3)"></span>${MTH[CA]} &nbsp; <span class="cat-dot" style="background:var(--brand)"></span>${MTH[CB]}`;
+  const cs=CATS.map(c=>[c,A.filter(r=>r.cat===c).length,B.filter(r=>r.cat===c).length]).filter(x=>x[1]+x[2]).sort((a,b)=>Math.abs(b[2]-b[1])-Math.abs(a[2]-a[1])); const mx=Math.max(1,...cs.map(x=>Math.max(x[1],x[2])));
+  $('cmpCats').innerHTML=cs.map(([c,a,b])=>`<div class="cmpr"><span class="bt"><span>${esc(CATN[c])}</span>${dif(b-a)}</span><span class="ln"><i style="width:${a/mx*100}%;background:var(--q3)"></i>${a}</span><span class="ln"><i style="width:${b/mx*100}%;background:var(--brand)"></i>${b}</span></div>`).join('')||'<div class="empty-note">ไม่มีข้อมูล</div>';
+  const ca=cnt(A,r=>r.emu), cb=cnt(B,r=>r.emu); const es=EMUS.map(e=>[e,ca.get(e)||0,cb.get(e)||0]).map(x=>[...x,x[2]-x[1]]);
+  const li=a=>a.map(([e,x,y,z])=>`<button type="button" class="mv" data-e="${e}"><b>EMU ${e}</b><span>${x} → ${y}</span>${dif(z)}</button>`).join('')||'<div class="empty-note">ไม่มี</div>';
+  $('cmpEmu').innerHTML=`<div><h4>เสียมากขึ้น</h4>${li(es.filter(x=>x[3]>0).sort((a,b)=>b[3]-a[3]||b[2]-a[2]).slice(0,7))}</div><div><h4>เสียน้อยลง</h4>${li(es.filter(x=>x[3]<0).sort((a,b)=>a[3]-b[3]||b[1]-a[1]).slice(0,7))}</div>`;
+  $('cmpEmu').querySelectorAll('.mv').forEach(b=>b.onclick=()=>{ S.emu=+b.dataset.e; render(); go('sec-emu'); });
+}
+let qw=0; window.addEventListener('resize',()=>{ const w=$('quad').clientWidth; if(Math.abs(w-qw)>40){ qw=w; renderQuad(); } });
+['cmpA','cmpB'].forEach((id,i)=>{ $(id).innerHTML=MONTHS.map(m=>`<option value="${m}">${MTH[m]}</option>`).join(''); $(id).onchange=e=>{ if(i) CB=+e.target.value; else CA=+e.target.value; renderCmp(); }; });
+
+/* ---- frequency vs severity ---- */
+const med=a=>{ const b=a.slice().sort((x,y)=>x-y), n=b.length; return n? (n%2? b[(n-1)/2] : (b[n/2-1]+b[n/2])/2) : 0; };
+function renderQuad(){
+  const F=DATA.filter(r=>pass(r,{emu:true})), n=cnt(F,r=>r.emu), h=cnt(F.filter(r=>r.out==='WITHDRAW'||r.out==='DETRAIN'),r=>r.emu);
+  const P=EMUS.map(e=>({e,x:n.get(e)||0,y:h.get(e)||0})), mx=med(P.map(p=>p.x)), my=med(P.map(p=>p.y));
+  const W=Math.max(320,Math.min(760,$('quad').clientWidth||700)),H=W<480?340:400,L=34,R=16,T=18,B=44, X=Math.max(4,...P.map(p=>p.x))+1, Y=Math.max(3,...P.map(p=>p.y))+1;
+  const sx=v=>L+(W-L-R)*v/X, sy=v=>H-B-(H-T-B)*v/Y, hot=p=>p.x>mx&&p.y>my, seen={};
+  const st=m=>m>40?(W<480?20:10):m>16?5:m>8?2:1; let g='';
+  for(let v=0;v<=X;v+=st(X)) g+=`<text x="${sx(v)}" y="${H-B+18}" text-anchor="middle">${v}</text>`;
+  for(let v=0;v<=Y;v+=st(Y)) g+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${L-8}" y="${sy(v)+4}" text-anchor="end">${v}</text>`;
+  g+=`<rect x="${sx(mx)}" y="${T}" width="${W-R-sx(mx)}" height="${Math.max(0,sy(my)-T)}" fill="var(--crit-bg)" opacity=".55"/><line x1="${sx(mx)}" x2="${sx(mx)}" y1="${T}" y2="${H-B}" stroke="var(--ink-3)" stroke-dasharray="4 4"/><line x1="${L}" x2="${W-R}" y1="${sy(my)}" y2="${sy(my)}" stroke="var(--ink-3)" stroke-dasharray="4 4"/>`;
+  const rank=P.filter(hot).sort((a,b)=>b.y-a.y||b.x-a.x), lab=new Set([...rank.slice(0,5),...P.slice().sort((a,b)=>b.x-a.x).slice(0,2)].map(p=>p.e)), put=[]; let tx='';
+  P.forEach(p=>{ const k=p.x+'_'+p.y, c=seen[k]=(seen[k]||0)+1; const cx=sx(p.x)+((c-1)%3-(c>1?0:0))*7, cy=sy(p.y)-Math.floor((c-1)/3)*7;
+    g+=`<circle cx="${cx}" cy="${cy}" r="7" data-e="${p.e}" class="${S.emu===p.e?'sel':''}" fill="${hot(p)?'var(--crit)':'var(--q4)'}" fill-opacity=".85" data-tip="<b>EMU ${p.e}</b><br>เสีย ${p.x} ครั้ง ออกจากบริการหรือ Detrain ${p.y} ครั้ง"/>`;
+    if(lab.has(p.e)){ let ly=cy-11; while(put.some(q=>Math.abs(q[0]-cx)<30&&Math.abs(q[1]-ly)<13)) ly-=13; if(ly>T-6){ put.push([cx,ly]); tx+=`<text class="lb" x="${Math.min(cx,W-R-10)}" y="${ly}" text-anchor="middle">${p.e}</text>`; } } });
+  g+=tx+`<text x="${W-R}" y="${H-6}" text-anchor="end">จำนวนครั้งที่เสีย</text><text x="${L}" y="${T-5}">ครั้งที่ต้องออกจากบริการหรือ Detrain</text>`;
+  $('quad').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟจุดเทียบจำนวนครั้งที่เสียกับจำนวนครั้งที่ต้องออกจากบริการของแต่ละขบวน">${g}</svg>`;
+  $('qlist').innerHTML=rank.slice(0,8).map(p=>`<button type="button" class="mv" data-e="${p.e}"><b>EMU ${p.e}</b><span>เสีย ${p.x} หนัก ${p.y}</span></button>`).join('')||'<div class="empty-note">ไม่มีขบวนที่เข้ากลุ่มนี้</div>';
+  document.querySelectorAll('#quad circle,#qlist .mv').forEach(b=>b.addEventListener('click',()=>{ S.emu=+b.dataset.e; render(); go('sec-emu'); }));
+  bindTips($('quad')); const nb=$('nb-sec-quad'); if(nb) nb.textContent=rank.length||'';
+}
+
+/* ---- hour x weekday ---- */
+function renderHeat(){
+  const F=DATA.filter(r=>r.slot!=null&&pass(r,{slot:true})), c=cnt(F,r=>r.slot), max=Math.max(1,...c.values()), top=[...c].sort((a,b)=>b[1]-a[1])[0];
+  $('heatSub').textContent= top?`บ่อยสุดคือวัน${DOW[Math.floor(top[0]/100)]} ${String(top[0]%100).padStart(2,'0')}:00 น. รวม ${top[1]} ครั้ง กดช่องเพื่อกรอง`:'';
+  let h='<span></span>'+Array.from({length:24},(_,i)=>`<span class="hh">${String(i).padStart(2,'0')}</span>`).join('');
+  [1,2,3,4,5,6,0].forEach(d=>{ h+=`<span class="dh">${DOW[d].replace('บดี','ฯ')}</span>`; for(let i=0;i<24;i++){ const k=d*100+i, v=c.get(k)||0, q=rampIdx(v,max); h+=`<button type="button" data-k="${k}" class="${S.slot===k?'sel':''}" style="background:${RAMP[q]};color:${rampInk(q)}" aria-label="วัน${DOW[d]} ${i} นาฬิกา ${v} ครั้ง" data-tip="วัน${DOW[d]} ${String(i).padStart(2,'0')}:00-${String(i).padStart(2,'0')}:59<br><b>${v}</b> ครั้ง">${v||''}</button>`; } });
+  $('heat').innerHTML=h; $('heat').querySelectorAll('button').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; S.slot=S.slot===k?null:k; render(); });
+  bindTips($('heat')); rampLegend(max,$('heatramp'),'จำนวนครั้ง');
+}
+function renderDeep(F){ hideTip(); renderRepeat(F); renderFix(F); renderCmp(); renderQuad(); renderHeat(); }
+
+/* ---- monthly report ---- */
+(function(){
+  const box=$('rep'); let M=lastM, back=null;
+  $('repM').innerHTML=MONTHS.map(m=>`<option value="${m}">${MTH[m]} ${YEAR+543}</option>`).join('');
+  function facts(){ const C=DATA.filter(r=>r.m===M), pm=prevOf(M), P=pm?DATA.filter(r=>r.m===pm):[]; const o=(a,k)=>a.filter(r=>r.out===k).length;
+    const rank=(a,f,n)=>[...cnt(a.filter(r=>f(r)),f)].sort((x,y)=>y[1]-x[1]||(x[0]>y[0]?1:-1)).slice(0,n);
+    const rp=C.filter(r=>r.cat!=='ATB'&&r.gap!=null&&r.gap<=30), rg=[...cnt(rp,r=>r.emu+'|'+r.cat)].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>[...k.split('|'),n]);
+    return {C,P,pm,wd:o(C,'WITHDRAW'),dt:o(C,'DETRAIN'),pwd:o(P,'WITHDRAW'),pdt:o(P,'DETRAIN'),em:new Set(C.map(r=>r.emu)).size,
+      cats:CATS.map(c=>[c,C.filter(r=>r.cat===c).length,P.filter(r=>r.cat===c).length]).filter(x=>x[1]+x[2]).sort((a,b)=>b[1]-a[1]), emu:rank(C,r=>r.emu,8), st:rank(C,r=>r.st,8), rp, rg, det:C.filter(r=>r.out==='DETRAIN').sort((a,b)=>a.sk-b.sk)}; }
+  const chg=(a,b,has)=>!has?'':a===b?'เท่ากับเดือนก่อน':`${a>b?'เพิ่มขึ้น':'ลดลง'} ${Math.abs(a-b)} จากเดือนก่อน`;
+  function draw(){ const f=facts(), h=!!f.pm, n=f.C.length; $('repM').value=M;
+    const tb=(hd,rows)=>`<table><thead><tr>${hd.map((x,i)=>`<th${i?' class="r"':''}>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td${i?' class="r"':''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('paper').innerHTML=`<h1>รายงานเหตุขัดข้องขบวนรถ สายสีเขียว</h1><p class="per">ประจำเดือน${MTH[M]} ${YEAR+543}</p>
+      <div class="nums"><div><b>${fmt(n)}</b><span>Fault ทั้งหมด<br>${chg(n,f.P.length,h)}</span></div><div><b>${f.em}</b><span>ขบวนที่เสีย<br>จาก ${EMUS.length} ขบวน</span></div><div><b>${f.wd}</b><span>นำออกจากบริการ<br>${chg(f.wd,f.pwd,h)}</span></div><div><b>${f.dt}</b><span>Detrain ผู้โดยสาร<br>${chg(f.dt,f.pdt,h)}</span></div></div>
+      <h2>ระบบที่เสีย</h2>${tb(['ระบบ',MTH[M],...(h?[MTH[f.pm],'ต่าง']:[])],f.cats.map(([c,a,b])=>[esc(CATN[c]),a,...(h?[b,a-b>0?'+'+(a-b):a-b]:[])]))}
+      <div class="two"><div><h2>ขบวนที่เสียมากที่สุด</h2>${tb(['ขบวน','ครั้ง'],f.emu.map(([e,v])=>['EMU '+e,v]))}</div><div><h2>สถานีที่เกิดเหตุมากที่สุด</h2>${tb(['สถานี','ครั้ง'],f.st.map(([e,v])=>[esc(e),v]))}</div></div>
+      <h2>ขบวนที่กลับมาเสียระบบเดิมภายใน 30 วัน</h2><p>${f.rp.length} ครั้ง ไม่รวม Shutdown ขณะ ATB</p>${f.rg.length?tb(['ขบวนและระบบ','ซ้ำ'],f.rg.map(([e,c,v])=>[`EMU ${e} ${esc(CATN[c])}`,v])):''}
+      <h2>เหตุที่ต้อง Detrain ผู้โดยสาร</h2>${f.det.length?`<table><thead><tr><th>วันที่</th><th>เวลา</th><th>ขบวน</th><th>อาการ</th><th>สถานที่</th></tr></thead><tbody>${f.det.map(r=>`<tr><td>${r.date}</td><td>${r.t||'-'}</td><td>${r.emu}</td><td>${esc(r.fault)}</td><td>${esc(r.loc||'-')}</td></tr>`).join('')}</tbody></table>`:'<p>ไม่มีในเดือนนี้</p>'}
+      <p class="by">จัดทำโดย สุจิตรา คล่องการ ปรับปรุงข้อมูลล่าสุด ${RAW.built}</p>`; }
+  function line(){ const f=facts(), h=!!f.pm; return [`สรุป Fault EMU สายสีเขียว เดือน${MTH[M]} ${YEAR+543}`,'',`รวม ${f.C.length} ครั้ง ${chg(f.C.length,f.P.length,h)}`.trim(),`เสีย ${f.em} จาก ${EMUS.length} ขบวน`,`นำออกจากบริการ ${f.wd} ครั้ง`,`Detrain ผู้โดยสาร ${f.dt} ครั้ง`,'','ระบบที่เสียมากสุด',...f.cats.slice(0,4).map(([c,a],i)=>`${i+1}. ${CATN[c]} ${a} ครั้ง`),'','ขบวนที่เสียมากสุด',...f.emu.slice(0,5).map(([e,v],i)=>`${i+1}. EMU ${e} ${v} ครั้ง`),...(TOP&&location.protocol==='https:'?['','ดูรายละเอียด '+location.origin+location.pathname]:[])].join('\n'); }
+  const close=()=>{ box.hidden=true; document.body.classList.remove('rep-open','v3lock'); if(back) back.focus(); };
+  $('repBtn').onclick=()=>{ back=document.activeElement; M=curMonth(); draw(); box.hidden=false; document.body.classList.add('rep-open','v3lock'); hideTip(); $('repM').focus(); };
+  $('repM').onchange=e=>{ M=+e.target.value; draw(); }; $('repClose').onclick=close;
+  $('repCopy').onclick=()=>copyText(line(),'คัดลอกแล้ว วางในไลน์ได้เลย');
+  if(TOP){ $('repPrint').hidden=false; $('repPrint').onclick=()=>window.print(); }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden) close(); });
+})();
+
+/* ---- export + share link ---- */
+(function(){
+  const HD=['วันที่','เวลา','EMU','ระบบ','อาการ','สถานที่','การแก้ไข','ผล','ล่าช้า (นาที)'];
+  const rows=()=>sortRows(DATA.filter(r=>pass(r))).map(r=>[r.date,r.t,r.emu,CATN[r.cat],r.fault,r.loc,r.fix,OUTN[r.out],r.delay??'']);
+  const safe=x=>{ x=String(x??'').replace(/\s*[\n\t]\s*/g,' '); return /^[=+@-]./.test(x)?"'"+x:x; };
+  if(TOP){ $('csvBtn').textContent='ดาวน์โหลด CSV'; $('csvBtn').onclick=()=>{ const t='\ufeff'+[HD,...rows()].map(a=>a.map(x=>`"${safe(x).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'})); a.download='Fault EMU สายสีเขียว.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }; }
+  else $('csvBtn').onclick=()=>copyText([HD,...rows()].map(a=>a.map(safe).join('\t')).join('\n'),'คัดลอกแล้ว วางใน Excel ได้เลย');
+  if(!TOP) return;
+  const KEYS=['cat','line','out','q','emu','st','zone','day','slot'], NUM=new Set(['emu','day','slot']);
+  $('fshare').hidden=false;
+  $('fshare').onclick=()=>{ const p=new URLSearchParams(); if(S.months.size) p.set('months',[...S.months].join('-')); KEYS.forEach(k=>{ if(S[k]!==''&&S[k]!=null) p.set(k,S[k]); }); copyText(location.href.split('#')[0]+(p.toString()?'#'+p:''),'คัดลอกลิงก์แล้ว คนที่เปิดจะเห็นตัวกรองเดียวกัน'); };
+  if(location.hash.includes('=')){ const p=new URLSearchParams(location.hash.slice(1)); S.months.clear(); (p.get('months')||'').split('-').forEach(m=>MONTHS.includes(+m)&&S.months.add(+m));
+    KEYS.forEach(k=>{ const v=p.get(k); if(v!=null&&v!==''){ if(NUM.has(k)){ if(isFinite(+v)) S[k]=+v; } else if(k==='cat'?CATS.includes(v):k==='out'?OUTS.includes(v):k==='line'?!!LINEN[v]:true) S[k]=v; } }); $('fq').value=S.q; }
+})();
+
 /* ---------- render ---------- */
 function render(){
   S.limit = 50;
@@ -1704,7 +2027,7 @@ function render(){
     const c=cnt(F.filter(r=>r.st),r=>r.st); const top=[...c].sort((a,b)=>b[1]-a[1])[0];
     nb('sec-kpi',fmt(F.length)); nb('sec-route',top?top[0]:''); nb('sec-emu',new Set(F.map(r=>r.emu)).size); nb('sec-table',fmt(F.length));
     const e=$('nb-sec-3d'); if(e){ e.textContent='3D'; e.classList.add('new'); } })(); renderStatus(); renderAna(); renderDonut(); renderChain(F); renderIns(F); if(window.__insCount) __insCount();
-  renderRoute(); if(V3.inited) V3.update(); renderEmu(); renderCross(); renderCal(); renderSym(F); renderOut(); renderTable(F);
+  renderRoute(); if(V3.inited) V3.update(); renderEmu(); renderCross(); renderCal(); renderSym(F); renderOut(); renderTable(F); renderDeep(F);
 }
 renderWatch2();
 render();
